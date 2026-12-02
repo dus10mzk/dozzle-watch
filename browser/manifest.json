@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Dozzle Watch",
+  "short_name": "Dozzle Watch",
+  "version": "0.6.0",
+  "description": "Free scam helper from 2MRW VRSE: warns on fake support pages and look-alike sites, and pauses remote-control downloads. Nothing leaves your computer.",
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "permissions": ["downloads", "storage"],
+  "background": { "service_worker": "bg.js" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_popup": "popup.html", "default_title": "Dozzle Watch" },
+  "commands": {
+    "get-me-out": { "suggested_key": { "default": "Alt+Shift+X" }, "description": "Get me out: close this page" }
+  },
+  "web_accessible_resources": [{ "resources": ["dozzle.png"], "matches": ["http://*/*", "https://*/*"] }]
+}

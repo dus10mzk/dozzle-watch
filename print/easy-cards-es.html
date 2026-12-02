@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta para el refrigerador y tarjeta para el banco de Dozzle</title>
+<style>
+@page{size:letter;margin:0.4in}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#1d2433;background:#e9eef5}
+.page{width:8.5in;margin:20px auto;background:#fff;padding:0.4in}
+@media print{body{background:#fff}.page{margin:0;width:auto;padding:0}.noprint{display:none}}
+.fridge{border:4px solid #E5394F;border-radius:22px;padding:18px 22px}
+.top{display:flex;align-items:center;gap:16px}
+.top svg{width:110px;height:110px;flex:none}
+.stop{font-size:44pt;font-weight:900;color:#E5394F;line-height:1}
+.stop2{font-size:20pt;font-weight:800;margin-top:4px}
+.fill{display:grid;grid-template-columns:auto 1fr;gap:14px 10px;align-items:end;margin:16px 0;font-size:18pt;font-weight:800}
+.fill span.line{border-bottom:3px solid #1d2433;height:36px}
+.never{font-size:15pt;font-weight:800;margin:10px 0 4px}
+ul{margin:0;padding-left:28px}li{font-size:15pt;margin:4px 0}
+.real{background:#fff7df;border-radius:14px;padding:10px 14px;font-size:13.5pt;margin-top:12px}
+.aarp{font-size:13pt;margin-top:8px}
+.cut{margin:22px 0 8px;font-size:11pt;color:#5b6472;text-align:center}
+.wallet{display:flex;gap:0.3in;justify-content:center}
+.card{width:3.5in;height:2.2in;border:2px dashed #5b6472;border-radius:12px;padding:10px 12px;font-size:10.5pt;line-height:1.35;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:11pt;color:#E5394F}
+.card .l{border-bottom:2px solid #1d2433;height:22px;margin:6px 0}
+.card .ft{margin-top:auto;font-size:8pt;color:#5b6472}
+.foot{text-align:center;font-size:9.5pt;color:#5b6472;margin-top:14px}
+.noprint{text-align:center;margin:14px}.noprint button{background:#7B4FD0;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer}
+</style></head><body>
+<div class="noprint"><button onclick="window.print()">Imprimir esta página</button></div>
+<div class="page">
+ <div class="fridge">
+  <div class="top"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 92 L40 22 L95 66 Z" fill="#E8742A"/><path d="M56 84 L50 40 L84 68 Z" fill="#FFD7B0"/><path d="M138 64 C162 50 186 62 180 96 C176 122 158 132 148 120 C142 108 150 92 138 64 Z" fill="#C85A1E"/><ellipse cx="100" cy="112" rx="64" ry="58" fill="#F39A3D"/><ellipse cx="100" cy="140" rx="40" ry="28" fill="#FFE8CF"/><path d="M100 58 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#FFC93C"/><ellipse cx="76" cy="108" rx="15" ry="17" fill="#fff"/><ellipse cx="124" cy="108" rx="15" ry="17" fill="#fff"/><ellipse cx="78" cy="111" rx="9" ry="11" fill="#2a1b3d"/><ellipse cx="122" cy="111" rx="9" ry="11" fill="#2a1b3d"/><circle cx="81" cy="106" r="3.5" fill="#fff"/><circle cx="125" cy="106" r="3.5" fill="#fff"/><ellipse cx="100" cy="132" rx="9" ry="6.5" fill="#2a1b3d"/><path d="M88 145 Q100 156 112 145" stroke="#2a1b3d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div><div class="stop">ALTO. CUELGA.</div><div class="stop2">Luego llama a Mi Persona.</div></div></div>
+  <div class="fill"><span>Mi Persona:</span><span class="line"></span><span>Teléfono:</span><span class="line"></span></div>
+  <div class="never">Microsoft, Apple, Amazon, los bancos y el gobierno <u>nunca</u>:</div><ul><li>Te llaman por un virus en tu computadora</li><li>Piden tarjetas de regalo, Bitcoin, transferencias o efectivo</li><li>Te piden leerles un código de un mensaje</li><li>Piden ver o controlar tu pantalla</li><li>Te dicen qué decirle a tu banco</li></ul>
+  <div class="real">¿Necesitas ayuda real? Llama al número <b>de atrás de tu tarjeta</b> o usa la app real de la empresa.</div>
+  <div class="aarp">Ayuda gratis de una persona: AARP Fraud Watch <b>877-908-3360</b></div>
+ </div>
+ <div class="cut">&#9986; Recorta y guárdala en tu cartera</div>
+ <div class="wallet">
+  <div class="card"><h3>Para el cajero del banco:</h3><div>Si estoy sacando mucho efectivo, comprando oro, o enviando una transferencia o cripto <b>porque alguien por teléfono me lo pidió</b>, por favor deténgase y hable conmigo. Puede que sea víctima de una estafa.</div><div class="ft">Gratis de 2MRW VRSE &middot; Dozzle Watch</div></div>
+  <div class="card"><h3>Si me ve confundido, por favor llame a:</h3><div class="l"></div><div class="l"></div><div class="ft">Gratis de 2MRW VRSE &middot; Dozzle Watch</div></div>
+ </div>
+ <div class="foot">Gratis de 2MRW VRSE &middot; Dozzle Watch</div>
+</div></body></html>

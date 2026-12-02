@@ -1,0 +1,20 @@
+{
+  "name": "Dozzle Watch",
+  "short_name": "Dozzle Watch",
+  "description": "Free scam checker and safety helper from 2MRW VRSE. Nothing you paste leaves your phone.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4995D9",
+  "theme_color": "#4995D9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

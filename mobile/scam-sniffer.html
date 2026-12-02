@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Sniffer - a Dozzle Watch game by 2MRW VRSE</title>
+<style>
+:root{--sky:#4995D9;--y:#FFC93C;--o:#FF8A3D;--r:#FF4F6D;--p:#8E5BD9;--g:#2fb36b;--ink:#1d2433}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--sky);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.trail{height:10px;width:100%;display:flex}.trail i{flex:1}
+.trail i:nth-child(1){background:var(--y)}.trail i:nth-child(2){background:var(--o)}.trail i:nth-child(3){background:var(--r)}.trail i:nth-child(4){background:var(--p)}
+.app{width:100%;max-width:520px;padding:14px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800}
+.brand{font-size:12px;letter-spacing:.08em;opacity:.9}.title{font-size:24px;margin:2px 0 0}
+.hud{text-align:right;font-size:14px}
+.stage{display:flex;align-items:flex-end;gap:10px;margin:12px 0 10px}
+.dozzle{width:92px;height:92px;flex:none;transition:transform .2s}
+.dozzle.hop{animation:hop .5s}.dozzle.shake{animation:shake .45s}
+@keyframes hop{30%{transform:translateY(-16px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+.say{background:#fff;border-radius:16px;padding:10px 14px;font-size:15px;position:relative;flex:1;min-height:52px}
+.say:before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.msg{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.kind{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#eef3fb;color:#1f5d98;border-radius:999px;padding:3px 10px}
+.from{font-size:14px;color:#6b7280;margin:10px 0 6px;word-break:break-all}
+.body{font-size:17px;line-height:1.45;white-space:pre-wrap}
+.link{color:#1a5fd0;text-decoration:underline;word-break:break-all}
+.popup{border:3px solid var(--r);background:#fff5f6}
+.btns{display:flex;gap:12px;margin-top:14px}
+.btns button{flex:1;border:0;border-radius:16px;padding:16px 10px;font-size:19px;font-weight:800;color:#fff;cursor:pointer}
+.b-scam{background:var(--r)}.b-safe{background:var(--g)}
+.btns button:disabled{opacity:.45;cursor:default}
+.reveal{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:14px 16px}
+.reveal h3{margin:0 0 6px;font-size:18px}.reveal ul{margin:6px 0 0 18px;padding:0}.reveal li{margin:4px 0;font-size:15px}
+.reveal.right h3{color:var(--g)}.reveal.wrong h3{color:var(--r)}
+.next{width:100%;margin-top:12px;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:800;background:var(--p);color:#fff;cursor:pointer}
+.end{display:none;background:#fff;border-radius:18px;padding:20px;text-align:center}
+.end h2{margin:6px 0}.rank{font-size:22px;font-weight:800;color:var(--p);margin:6px 0 12px}
+.tips{text-align:left;background:#f4f7fc;border-radius:12px;padding:10px 14px;font-size:14px}
+.tips li{margin:4px 0}
+.hint{color:#fff;font-size:12px;text-align:center;margin-top:10px;opacity:.85}
+</style></head>
+<body>
+<div class="trail"><i></i><i></i><i></i><i></i></div>
+<div class="app">
+  <div class="top">
+    <div><div class="brand">2MRW VRSE &middot; DOZZLE WATCH</div><div class="title">Scam Sniffer</div><a href="index.html" style="color:#fff;font-size:13px">&larr; Dozzle Watch</a></div>
+    <div class="hud"><button id="langBtn" style="background:rgba(255,255,255,.22);border:2px solid #fff;color:#fff;border-radius:999px;padding:3px 10px;font-weight:800;cursor:pointer;margin-bottom:4px">ES</button><div id="round">Round 1/10</div><div id="score">Score 0 &middot; Streak 0</div></div>
+  </div>
+
+  <div class="stage">
+    <svg id="dozzle" class="dozzle" viewBox="0 0 200 200" aria-label="Dozzle">
+      <circle cx="30" cy="40" r="3" fill="#FFC93C"/><circle cx="175" cy="30" r="2.5" fill="#FFC93C"/>
+      <path d="M52 92 L40 22 L95 66 Z" fill="#E8742A"/><path d="M56 84 L50 40 L84 68 Z" fill="#FFD7B0"/>
+      <path d="M138 64 C162 50 186 62 180 96 C176 122 158 132 148 120 C142 108 150 92 138 64 Z" fill="#C85A1E"/>
+      <ellipse cx="100" cy="112" rx="64" ry="58" fill="#F39A3D"/><ellipse cx="100" cy="140" rx="40" ry="28" fill="#FFE8CF"/>
+      <path d="M100 58 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#FFC93C"/>
+      <ellipse cx="76" cy="108" rx="15" ry="17" fill="#fff"/><ellipse cx="124" cy="108" rx="15" ry="17" fill="#fff"/>
+      <ellipse cx="78" cy="111" rx="9" ry="11" fill="#2a1b3d"/><ellipse cx="122" cy="111" rx="9" ry="11" fill="#2a1b3d"/>
+      <circle cx="81" cy="106" r="3.5" fill="#fff"/><circle cx="125" cy="106" r="3.5" fill="#fff"/>
+      <ellipse cx="100" cy="132" rx="9" ry="6.5" fill="#2a1b3d"/>
+      <path d="M90 145 Q100 154 110 145" stroke="#2a1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="58" cy="132" rx="9" ry="5" fill="#FF8FA3" opacity=".6"/><ellipse cx="142" cy="132" rx="9" ry="5" fill="#FF8FA3" opacity=".6"/>
+    </svg>
+    <div class="say" id="say">Sniff each message. Is it a <b>scam</b> or <b>safe</b>? Trust your nose!</div>
+  </div>
+
+  <div id="play">
+    <div class="msg" id="msg"><span class="kind" id="kind"></span><div class="from" id="from"></div><div class="body" id="body"></div></div>
+    <div class="btns"><button class="b-scam" id="bScam">SCAM</button><button class="b-safe" id="bSafe">SAFE</button></div>
+    <div class="reveal" id="reveal"></div>
+  </div>
+
+  <div class="end" id="end"></div>
+  <div class="hint" id="hint">Keyboard: left arrow = Scam, right arrow = Safe, Enter = Next. All messages, numbers and websites here are made up for practice.</div>
+</div>
+
+<script>
+var POOL = [
+  {scam:true, kind:'Text', from:'+1 (555) 013-2291', body:'USPS: Your package is on hold due to an incomplete address. Update within 12 hrs or it will be returned:', link:'usps-parcel-redeliver.top',
+   flags:['The link is not usps.com - it just has "usps" in a fake name.','".top" endings are cheap and loved by scammers.','A 12-hour deadline is there to rush you.']},
+  {scam:true, kind:'Email', from:'PayPal Security <service@paypa1-support.com>', body:'We have limited your account due to unusual activity. Verify your identity within 24 hours to avoid permanent suspension.',
+   link:'paypa1-support.com/verify', flags:['Look closely: "paypa1" uses the number 1, not the letter L.','Threatening to close your account is a pressure trick.','Open the PayPal app yourself instead of using an email link.']},
+  {scam:true, kind:'Text', from:'+1 (555) 014-8820', body:'Hi Mom, I dropped my phone in the toilet so this is my new number. Can you help me pay a bill real quick? I will pay you back tonight',
+   flags:['"New number" plus a money request is a classic family impersonation.','Call or text their old number, or ask something only they would know.']},
+  {scam:true, kind:'Pop-up', popup:true, from:'Browser window', body:'WINDOWS DEFENDER ALERT!\nYour PC is infected with 5 viruses. Your data is at risk.\nCall Microsoft Support now: 1-555-0199\nDo NOT restart your computer.',
+   flags:['Real Microsoft warnings never show a phone number to call.','It is a web page pretending to be Windows. Close the browser (Ctrl+Shift+Esc > End task if it is stuck).','Calling gets you a "technician" who wants remote access and payment.']},
+  {scam:true, kind:'Text', from:'+1 (555) 017-3301', body:'Unpaid toll notice: You have a $6.99 balance due. Pay now to avoid a $50 late fee and loss of your license:', link:'ezdrive-pay.cfd',
+   flags:['Toll agencies do not threaten your license over a few dollars by text.','".cfd" is a strange ending for a government or toll site.','Check your account on your toll agency\'s official site or app instead.']},
+  {scam:true, kind:'DM', from:'@crypto_drops_official', body:'Congrats! You were picked for our 2026 holder giveaway. Send 0.01 ETH to verify your wallet and we will send back 0.5 ETH within minutes.',
+   flags:['Nobody gives away crypto in exchange for you sending crypto first.','Crypto payments cannot be reversed - once it is sent, it is gone.']},
+  {scam:true, kind:'Phone call', from:'Caller ID: Social Security Admin', body:'"This is the Social Security Administration. Your Social Security number has been suspended due to suspicious activity. Press 1 to speak with an officer or a warrant will be issued."',
+   flags:['Social Security numbers do not get "suspended."','Government agencies do not threaten arrest over the phone.','Caller ID can be faked. Hang up.']},
+  {scam:true, kind:'Email', from:'Hiring Team <careers.dept@quickhire-jobs.online>', body:'Remote assistant job, $45/hr, no interview needed! We will mail you a $2,900 check for equipment. Deposit it and send the extra back to our vendor by Zelle.',
+   flags:['A job that pays before you even interview is too good to be true.','Fake check scam: the check bounces days later and you owe the bank.','Real employers never ask you to send money back.']},
+  {scam:true, kind:'Text', from:'+1 (555) 019-4417', body:'Amazon: A $1,249.00 order for iPhone 17 Pro was placed on your account. If this was not you, call our fraud team at 1-555-0147.',
+   flags:['A scary fake order is bait to make you call.','The "fraud team" will ask for remote access or payment.','Check Your Orders in the Amazon app yourself.']},
+  {scam:true, kind:'DM', from:'Discord Staff (DM)', body:'Your account has been reported multiple times and will be banned in 2 hours. Appeal here and log in to confirm it is you:', link:'discord-appeal-center.com/login',
+   flags:['Discord staff do not DM you about bans.','A login link from a stranger is how accounts get stolen.','"2 hours" is a pressure clock.']},
+  {scam:true, kind:'Text', from:'Jay (friend)', body:'hey sorry, I accidentally sent my verification code to your number. can you send it to me real quick?',
+   flags:['That code is for YOUR account - someone is trying to take it over.','Even if it is really your friend\'s phone, it may have been hacked.','Never share a code you did not ask for with anyone.']},
+  {scam:true, kind:'Email', from:'IRS Refunds <notice@irs-refund-portal.online>', body:'You are eligible for a tax refund of $812.40. Claim your refund now before it expires:', link:'irs-refund-portal.online/claim',
+   flags:['The IRS does not email you about refunds out of the blue.','Real IRS sites end in irs.gov.','"Before it expires" is pressure.']},
+  {scam:true, kind:'Marketplace message', from:'Buyer: Kim R.', body:'I want the item! I paid with Zelle, but your account must be upgraded to a business account to receive it. Send $100 to upgrade and it will be refunded with my payment.',
+   flags:['Zelle does not charge you to "upgrade" so you can receive money.','Any buyer asking you to pay them first is a scammer.']},
+  {scam:false, kind:'Text', from:'Chase (short code 24273)', body:'Chase: 551902 is your one-time code. Don\'t share it. We will never call or text to ask for this code.',
+   why:['You get this right after YOU try to sign in - you asked for it.','It has no link and warns you not to share it.','Only type it into the app or site you were signing in to. If you did not ask for it, someone may have your password - change it.']},
+  {scam:false, kind:'Email', from:'Amazon <shipment-tracking@amazon.com>', body:'Your package was delivered. It was handed to a resident. Track your packages in Your Orders.',
+   why:['The sender is a real amazon.com address and nothing asks for money or info.','Best habit anyway: check the Amazon app yourself instead of clicking email links.']},
+  {scam:false, kind:'Text', from:'Marcus', body:'running 10 min late, save me a seat',
+   why:['A normal message from someone you know, asking for nothing.','Not every message is a trap - your nose is doing great!']},
+  {scam:false, kind:'Windows notification', from:'Windows Security (system notification)', body:'Microsoft Defender Antivirus found threats. Get details.',
+   why:['This is a real Windows notification from the bottom corner of the screen, not a web page.','It has no phone number and asks for nothing - it just points you to Windows Security.','Open Windows Security yourself from the Start menu to see the details.']},
+  {scam:false, kind:'Text', from:'Bright Smile Dental', body:'Reminder: your cleaning is Tue at 2:30 PM. Reply C to confirm or call our office to reschedule.',
+   why:['A reminder from a business you use, with no link and no payment.','If you are ever unsure, call the office using the number you already have.']},
+  {scam:false, kind:'Text', from:'Google (short code 22000)', body:'G-482913 is your Google verification code.',
+   why:['Normal when you are signing in to Google yourself.','No link, nothing to pay. Just never read the code out to anyone who asks.']},
+  {scam:false, kind:'Text', from:'Main St Pharmacy', body:'Your prescription is ready for pickup at our Main St location. Questions? Call the store.',
+   why:['No link, no payment, no pressure - just information.','Safe as long as you actually use that pharmacy.']}
+];
+var POOL_ES = [
+  {kind:'Mensaje', body:'USPS: Tu paquete está retenido porque la dirección está incompleta. Actualízala en 12 horas o será devuelto:', flags:['El enlace no es usps.com, solo tiene "usps" en un nombre falso.','Las terminaciones ".top" son baratas y favoritas de los estafadores.','El plazo de 12 horas es para apurarte.']},
+  {kind:'Correo', body:'Limitamos tu cuenta por actividad inusual. Verifica tu identidad en 24 horas para evitar la suspensión permanente.', flags:['Fíjate bien: "paypa1" usa el número 1, no la letra L.','Amenazar con cerrar tu cuenta es un truco de presión.','Abre tú mismo la app de PayPal en vez de usar un enlace del correo.']},
+  {kind:'Mensaje', body:'Hola mamá, se me cayó el teléfono al baño y este es mi número nuevo. ¿Me ayudas a pagar una cuenta rapidito? Te lo devuelvo hoy en la noche', flags:['"Número nuevo" más una petición de dinero es la clásica suplantación de un familiar.','Llama o escribe a su número de siempre, o pregunta algo que solo esa persona sepa.']},
+  {kind:'Ventana emergente', body:'¡ALERTA DE WINDOWS DEFENDER!\nTu PC está infectada con 5 virus. Tus datos están en riesgo.\nLlama ya a Soporte de Microsoft: 1-555-0199\nNO reinicies tu computadora.', flags:['Las alertas reales de Microsoft nunca muestran un número para llamar.','Es una página web disfrazada de Windows. Cierra el navegador (Ctrl+Shift+Esc > Finalizar tarea si no se cierra).','Si llamas, un "técnico" te pedirá acceso remoto y un pago.']},
+  {kind:'Mensaje', body:'Aviso de peaje sin pagar: tienes un saldo de $6.99. Paga ahora para evitar un cargo de $50 y la pérdida de tu licencia:', flags:['Las agencias de peaje no amenazan tu licencia por unos dólares en un mensaje de texto.','".cfd" es una terminación rara para un sitio de gobierno o de peaje.','Revisa tu cuenta en el sitio o app oficial de tu agencia de peaje.']},
+  {kind:'Mensaje directo', body:'¡Felicidades! Fuiste elegido para nuestro sorteo 2026. Envía 0.01 ETH para verificar tu billetera y te mandamos 0.5 ETH en minutos.', flags:['Nadie regala cripto a cambio de que tú mandes cripto primero.','Los pagos en cripto no se pueden revertir: una vez enviados, se pierden.']},
+  {kind:'Llamada', body:'"Le habla la Administración del Seguro Social. Su número de Seguro Social fue suspendido por actividad sospechosa. Marque 1 para hablar con un oficial o se emitirá una orden de arresto."', flags:['Los números de Seguro Social no se "suspenden".','Las agencias del gobierno no te amenazan con arresto por teléfono.','El identificador de llamadas se puede falsificar. Cuelga.']},
+  {kind:'Correo', body:'¡Trabajo de asistente remoto, $45 la hora, sin entrevista! Te enviamos un cheque de $2,900 para equipo. Deposítalo y manda lo que sobre a nuestro proveedor por Zelle.', flags:['Un trabajo que te paga antes de entrevistarte es demasiado bueno para ser verdad.','Estafa del cheque falso: el cheque rebota días después y le debes al banco.','Los empleadores reales nunca te piden devolver dinero.']},
+  {kind:'Mensaje', body:'Amazon: Se hizo un pedido de $1,249.00 por un iPhone 17 Pro en tu cuenta. Si no fuiste tú, llama a nuestro equipo de fraude al 1-555-0147.', flags:['Un pedido falso que asusta es la carnada para que llames.','El "equipo de fraude" te pedirá acceso remoto o un pago.','Revisa Mis pedidos en la app de Amazon tú mismo.']},
+  {kind:'Mensaje directo', body:'Tu cuenta ha sido reportada varias veces y será bloqueada en 2 horas. Apela aquí e inicia sesión para confirmar que eres tú:', flags:['El personal de Discord no te manda mensajes directos sobre bloqueos.','Un enlace para iniciar sesión de un desconocido es como roban cuentas.','"2 horas" es un reloj de presión.']},
+  {kind:'Mensaje', body:'oye perdón, sin querer mandé mi código de verificación a tu número. ¿me lo puedes pasar rapidito?', flags:['Ese código es de TU cuenta: alguien está intentando robártela.','Aunque sea de verdad el teléfono de tu amigo, pudo haber sido hackeado.','Nunca compartas un código que tú no pediste.']},
+  {kind:'Correo', body:'Eres elegible para un reembolso de impuestos de $812.40. Reclámalo ahora antes de que venza:', flags:['El IRS no te manda correos sobre reembolsos de la nada.','Los sitios reales del IRS terminan en irs.gov.','"Antes de que venza" es presión.']},
+  {kind:'Mensaje de Marketplace', body:'¡Quiero el artículo! Ya pagué por Zelle, pero tu cuenta debe pasar a cuenta de negocio para recibirlo. Manda $100 para la actualización y se te devuelven con mi pago.', flags:['Zelle no te cobra por "actualizar" tu cuenta para recibir dinero.','Cualquier comprador que te pide pagarle primero es un estafador.']},
+  {kind:'Mensaje', body:'Chase: 551902 es tu código de un solo uso. No lo compartas. Nunca te llamaremos ni escribiremos para pedírtelo.', why:['Te llega justo después de que TÚ intentas iniciar sesión: tú lo pediste.','No trae enlace y te advierte que no lo compartas.','Escríbelo solo en la app o sitio donde estabas entrando. Si no lo pediste, alguien puede tener tu contraseña: cámbiala.']},
+  {kind:'Correo', body:'Tu paquete fue entregado. Se le entregó a un residente. Sigue tus paquetes en Mis pedidos.', why:['El remitente es una dirección real de amazon.com y no pide dinero ni datos.','Buen hábito de todos modos: revisa la app de Amazon tú mismo en vez de tocar enlaces del correo.']},
+  {kind:'Mensaje', body:'voy 10 min tarde, apártame un lugar', why:['Un mensaje normal de alguien que conoces, que no pide nada.','No todo mensaje es una trampa. ¡Tu olfato va muy bien!']},
+  {kind:'Notificación de Windows', body:'El Antivirus de Microsoft Defender encontró amenazas. Ver detalles.', why:['Es una notificación real de Windows en la esquina de la pantalla, no una página web.','No trae número de teléfono y no pide nada: solo te manda a Seguridad de Windows.','Abre Seguridad de Windows tú mismo desde el menú Inicio para ver los detalles.']},
+  {kind:'Mensaje', body:'Recordatorio: tu limpieza es el martes a las 2:30 PM. Responde C para confirmar o llama al consultorio para cambiar la cita.', why:['Un recordatorio de un negocio que usas, sin enlace y sin pagos.','Si dudas, llama al consultorio con el número que ya tienes.']},
+  {kind:'Mensaje', body:'G-482913 es tu código de verificación de Google.', why:['Es normal cuando tú mismo estás entrando a Google.','No trae enlace ni pide pago. Eso sí, nunca le leas el código a nadie que te lo pida.']},
+  {kind:'Mensaje', body:'Tu receta está lista para recoger en nuestra sucursal de Main St. ¿Preguntas? Llama a la tienda.', why:['Sin enlace, sin pago, sin presión: solo información.','Es seguro siempre y cuando de verdad uses esa farmacia.']}
+];
+var UI = {
+  en: {round:'Round', score:'Score', streak:'Streak', intro:'Sniff each message. Is it a <b>scam</b> or <b>safe</b>? Trust your nose!', from:'From: ', scam:'SCAM', safe:'SAFE',
+       wasScam:'It was a SCAM', wasSafe:'It was SAFE', right:'Correct! ', wrong:'Not quite. ', next:'Next message', see:'See my score', again:'Play again', result:'YOUR RESULT', best:'Best streak: ',
+       ranks:['Pup in Training','Keen Nose','Star Sniffer','North Star Guardian'],
+       lines:['Every Dozzle starts as a pup. The tips below will level you up fast!','Solid sniffing! A few sneaky ones got through - play again to sharpen up.','Amazing nose! Share this game with someone you love.','A perfect sniff! Scammers do not stand a chance near you.'],
+       cheers:['Great sniff!','Nose of a champion!','Got it!','Ears up, tail wagging!','Star Sniffer move!'], inrow:' in a row!',
+       oops:['Tricky one!','That one fooled my nose too.','Sneaky! Here is the tell:','Almost! Look again:'],
+       rules:"<b>Dozzle's 3 golden rules</b><li><b>Pause.</b> Rushing you is the #1 scam trick.</li><li><b>Check it yourself.</b> Use the official app or the number you already have - never the link or number in the message.</li><li><b>Never share codes, passwords, or pay with gift cards or crypto</b> for someone who contacted you.</li>",
+       hint:'Keyboard: left arrow = Scam, right arrow = Safe, Enter = Next. All messages, numbers and websites here are made up for practice.', lang:'ES'},
+  es: {round:'Ronda', score:'Puntos', streak:'Racha', intro:'Olfatea cada mensaje. ¿Es una <b>estafa</b> o es <b>seguro</b>? ¡Confía en tu nariz!', from:'De: ', scam:'ESTAFA', safe:'SEGURO',
+       wasScam:'Era una ESTAFA', wasSafe:'Era SEGURO', right:'¡Correcto! ', wrong:'Casi. ', next:'Siguiente mensaje', see:'Ver mi resultado', again:'Jugar otra vez', result:'TU RESULTADO', best:'Mejor racha: ',
+       ranks:['Cachorro en entrenamiento','Buen olfato','Olfateador estrella','Guardián de la Estrella del Norte'],
+       lines:['Todo Dozzle empieza de cachorro. ¡Los consejos de abajo te harán subir de nivel rápido!','¡Buen olfato! Se colaron algunos tramposos: juega otra vez para afinar.','¡Nariz increíble! Comparte este juego con alguien que quieras.','¡Olfateo perfecto! Los estafadores no tienen oportunidad contigo.'],
+       cheers:['¡Buen olfato!','¡Nariz de campeón!','¡Lo tienes!','¡Orejas arriba, cola moviéndose!','¡Jugada de olfateador estrella!'], inrow:' seguidas!',
+       oops:['¡Esa estaba difícil!','Esa también engañó a mi nariz.','¡Tramposo! Esta es la pista:','¡Casi! Mira otra vez:'],
+       rules:'<b>Las 3 reglas de oro de Dozzle</b><li><b>Pausa.</b> Apurarte es el truco #1 de las estafas.</li><li><b>Verifica tú mismo.</b> Usa la app oficial o el número que ya tienes, nunca el enlace o el número del mensaje.</li><li><b>Nunca compartas códigos ni contraseñas, ni pagues con tarjetas de regalo o cripto</b> a alguien que te contactó.</li>',
+       hint:'Teclado: flecha izquierda = Estafa, flecha derecha = Seguro, Enter = Siguiente. Todos los mensajes, números y sitios aquí son inventados para practicar.', lang:'EN'}
+};
+var lang = 'en';
+try { lang = localStorage.getItem('dwLang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'); } catch(e){}
+function item(k){ var m = POOL[k]; if (lang !== 'es') return m; var e = POOL_ES[k];
+  return { scam:m.scam, popup:m.popup, from:m.from, link:m.link, kind:e.kind, body:e.body, flags:e.flags, why:e.why }; }
+var ROUNDS = 10, deck = [], i = 0, score = 0, streak = 0, best = 0, answered = false;
+var $ = function(id){ return document.getElementById(id); };
+function shuffle(a){ for (var k = a.length - 1; k > 0; k--){ var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function start(){
+  var idx = POOL.map(function(m, k){ return k; });
+  var scams = shuffle(idx.filter(function(k){ return POOL[k].scam; })).slice(0, 7);
+  var safes = shuffle(idx.filter(function(k){ return !POOL[k].scam; })).slice(0, 3);
+  deck = shuffle(scams.concat(safes)); i = 0; score = 0; streak = 0; best = 0;
+  $('end').style.display = 'none'; $('play').style.display = 'block';
+  $('say').innerHTML = UI[lang].intro;
+  show();
+}
+function show(){
+  answered = false;
+  var m = item(deck[i]), u = UI[lang];
+  $('round').textContent = u.round + ' ' + (i + 1) + '/' + ROUNDS;
+  $('score').innerHTML = u.score + ' ' + score + ' &middot; ' + u.streak + ' ' + streak;
+  $('kind').textContent = m.kind; $('from').textContent = u.from + m.from;
+  $('body').innerHTML = esc(m.body) + (m.link ? '\n<span class="link">' + esc(m.link) + '</span>' : '');
+  $('msg').className = 'msg' + (m.popup ? ' popup' : '');
+  $('reveal').style.display = 'none'; $('bScam').disabled = false; $('bSafe').disabled = false;
+}
+function answer(saidScam){
+  if (answered) return; answered = true;
+  var m = item(deck[i]), u = UI[lang], right = (saidScam === m.scam), dz = $('dozzle');
+  if (right){ score++; streak++; best = Math.max(best, streak); } else { streak = 0; }
+  dz.classList.remove('hop', 'shake'); void dz.offsetWidth; dz.classList.add(right ? 'hop' : 'shake');
+  $('say').textContent = right ? pick(u.cheers) + (streak >= 3 ? ' ' + streak + u.inrow : '') : pick(u.oops);
+  var title = m.scam ? u.wasScam : u.wasSafe;
+  var items = (m.scam ? m.flags : m.why).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  var r = $('reveal');
+  r.className = 'reveal ' + (right ? 'right' : 'wrong'); r.style.display = 'block';
+  r.innerHTML = '<h3>' + (right ? u.right : u.wrong) + title + '</h3><ul>' + items + '</ul>' +
+    '<button class="next" id="nextBtn">' + (i + 1 < ROUNDS ? u.next : u.see) + '</button>';
+  $('nextBtn').onclick = next;
+  $('bScam').disabled = true; $('bSafe').disabled = true;
+  $('score').innerHTML = u.score + ' ' + score + ' &middot; ' + u.streak + ' ' + streak;
+}
+function next(){ i++; if (i < ROUNDS) show(); else finish(); }
+function finish(){
+  $('play').style.display = 'none';
+  var u = UI[lang], tier = score === 10 ? 3 : score >= 8 ? 2 : score >= 5 ? 1 : 0;
+  try { var prev = parseInt(localStorage.getItem('dwBest') || '0', 10); if (score > prev) localStorage.setItem('dwBest', String(score)); } catch(e){}
+  $('say').textContent = u.lines[tier];
+  $('end').style.display = 'block';
+  $('end').innerHTML = '<div class="brand" style="color:#6b7280">' + u.result + '</div><h2>' + score + ' / ' + ROUNDS + '</h2>' +
+    '<div class="rank">' + u.ranks[tier] + '</div><div>' + u.best + best + '</div><br>' +
+    '<ul class="tips">' + u.rules + '</ul>' +
+    '<button class="next" id="againBtn">' + u.again + '</button>';
+  $('againBtn').onclick = start;
+}
+function applyLang(){
+  var u = UI[lang]; document.documentElement.lang = lang;
+  $('bScam').textContent = u.scam; $('bSafe').textContent = u.safe; $('hint').textContent = u.hint; $('langBtn').textContent = u.lang;
+}
+$('langBtn').onclick = function(){ lang = lang === 'en' ? 'es' : 'en'; try { localStorage.setItem('dwLang', lang); } catch(e){} applyLang(); start(); };
+$('bScam').onclick = function(){ answer(true); };
+$('bSafe').onclick = function(){ answer(false); };
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowLeft') answer(true);
+  else if (e.key === 'ArrowRight') answer(false);
+  else if (e.key === 'Enter' && answered && $('nextBtn')) next();
+});
+applyLang();
+start();
+</script>
+</body></html>

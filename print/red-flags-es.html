@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Señales de alerta de estafas de Dozzle - 2MRW VRSE</title>
+<style>
+@page{size:letter;margin:0.45in}
+:root{--sky:#4995D9;--y:#FFC93C;--o:#FF8A3D;--r:#FF4F6D;--p:#8E5BD9;--ink:#1d2433}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9eef5}
+.page{width:8.5in;min-height:11in;margin:20px auto;background:#fff;padding:0.45in;display:flex;flex-direction:column}
+@media print{body{background:#fff}.page{margin:0;width:auto;min-height:auto;padding:0}.noprint{display:none}}
+.head{display:flex;align-items:center;gap:18px;background:var(--sky);color:#fff;border-radius:18px;padding:16px 20px}
+.head svg{width:110px;height:110px;flex:none;background:#fff;border-radius:50%}
+.brand{font-size:12pt;font-weight:800;letter-spacing:.08em;opacity:.95}
+h1{margin:2px 0 4px;font-size:30pt;line-height:1.05}
+.sub{font-size:13pt}
+.trail{display:flex;height:10px;margin:10px 0 14px;border-radius:6px;overflow:hidden}.trail i{flex:1}
+.trail i:nth-child(1){background:var(--y)}.trail i:nth-child(2){background:var(--o)}.trail i:nth-child(3){background:var(--r)}.trail i:nth-child(4){background:var(--p)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.flag{border:2px solid #eef1f6;border-left:8px solid var(--r);border-radius:12px;padding:9px 12px}
+.flag b{display:block;font-size:13.5pt;margin-bottom:2px}.flag span{font-size:11.5pt;line-height:1.35}
+.rules{margin-top:14px;background:#fff7df;border-radius:14px;padding:12px 16px;display:flex;gap:14px;justify-content:space-between}
+.rule{flex:1;text-align:center}.rule .n{font-size:22pt;font-weight:900;color:var(--p)}.rule b{display:block;font-size:14pt}.rule span{font-size:11pt}
+.help{margin-top:14px;border:2px dashed var(--sky);border-radius:14px;padding:10px 16px;font-size:11.5pt;line-height:1.5}
+.help h3{margin:0 0 4px;font-size:14pt;color:#1f5d98}
+.foot{margin-top:auto;padding-top:10px;text-align:center;font-size:9.5pt;color:#6b7280}
+.noprint{text-align:center;margin:14px}.noprint button{background:var(--p);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer}
+</style></head>
+<body>
+<div class="noprint"><button onclick="window.print()">Imprimir esta página</button></div>
+<div class="page">
+  <div class="head">
+    <svg viewBox="0 0 200 200" aria-label="Dozzle">
+      <path d="M52 92 L40 22 L95 66 Z" fill="#E8742A"/><path d="M56 84 L50 40 L84 68 Z" fill="#FFD7B0"/>
+      <path d="M138 64 C162 50 186 62 180 96 C176 122 158 132 148 120 C142 108 150 92 138 64 Z" fill="#C85A1E"/>
+      <ellipse cx="100" cy="112" rx="64" ry="58" fill="#F39A3D"/><ellipse cx="100" cy="140" rx="40" ry="28" fill="#FFE8CF"/>
+      <path d="M100 58 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#FFC93C"/>
+      <ellipse cx="76" cy="108" rx="15" ry="17" fill="#fff"/><ellipse cx="124" cy="108" rx="15" ry="17" fill="#fff"/>
+      <ellipse cx="78" cy="111" rx="9" ry="11" fill="#2a1b3d"/><ellipse cx="122" cy="111" rx="9" ry="11" fill="#2a1b3d"/>
+      <circle cx="81" cy="106" r="3.5" fill="#fff"/><circle cx="125" cy="106" r="3.5" fill="#fff"/>
+      <ellipse cx="100" cy="132" rx="9" ry="6.5" fill="#2a1b3d"/>
+      <path d="M90 145 Q100 154 110 145" stroke="#2a1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div><div class="brand">2MRW VRSE &middot; DOZZLE WATCH</div><h1>Las señales de alerta de Dozzle</h1>
+      <div class="sub">Si un mensaje o llamada hace algo de esto, detente y verifica.</div></div>
+  </div>
+  <div class="trail"><i></i><i></i><i></i><i></i></div>
+
+  <div class="grid">
+    <div class="flag"><b>Te apura</b><span>"En 24 horas", "último aviso", "o cerramos tu cuenta". La presión es el truco #1.</span></div>
+    <div class="flag"><b>Te pide un código</b><span>Nunca compartas un código que te enviaron, ni con "el banco".</span></div>
+    <div class="flag"><b>Quiere tarjetas de regalo o cripto</b><span>Las empresas y agencias reales nunca piden pagos así.</span></div>
+    <div class="flag"><b>El enlace se ve un poco raro</b><span>"paypa1", "usps-redeliver.top", terminaciones raras. Escribe tú el sitio real.</span></div>
+    <div class="flag"><b>Una ventana dice "llama a este número"</b><span>Las alertas de virus reales nunca muestran un teléfono. Cierra el navegador.</span></div>
+    <div class="flag"><b>"Hola mamá, este es mi número nuevo"</b><span>Llama a su número de siempre antes de mandar dinero.</span></div>
+    <div class="flag"><b>Alguien quiere "conectarse"</b><span>Nunca dejes que alguien que te llamó controle tu computadora (AnyDesk, TeamViewer).</span></div>
+    <div class="flag"><b>"Ganaste" algo o debes algo sorpresa</b><span>Premios que no pediste, reembolsos, peajes o cargos de la nada.</span></div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><b>Pausa</b><span>Los estafadores necesitan que te apures.</span></div>
+    <div class="rule"><div class="n">2</div><b>Verifica tú mismo</b><span>Usa la app oficial o el número que ya tienes.</span></div>
+    <div class="rule"><div class="n">3</div><b>Pregunta</b><span>A tu familia o a la línea de ayuda.</span></div>
+  </div>
+
+  <div class="help">
+    <h3>¿Crees que te estafaron? Actúa rápido, y recuerda: no es tu culpa.</h3>
+    Llama a tu banco al número de tu tarjeta &middot; Cambia tus contraseñas (primero el correo)<br>
+    Repórtalo: <b>ReporteFraude.ftc.gov</b> &middot; Delitos por internet: <b>IC3.gov</b> &middot; Reenvía los mensajes de estafa al <b>7726</b><br>
+    Ayuda gratis de una persona: <b>Línea de AARP Fraud Watch Network 877-908-3360</b> (para todos, lun-vie 8am-8pm hora del Este)
+  </div>
+
+  <div class="foot">Gratis de 2MRW VRSE &middot; Dozzle Watch &middot; Ayudando a la gente a llegar a un mejor mañana &middot; Imprime y comparte libremente</div>
+</div>
+</body></html>

@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PowerShell scripts parse cleanly
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem windows -Filter *.ps1 | ForEach-Object {
+            $errs = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errs) | Out-Null
+            if ($errs) { $bad++; $errs | ForEach-Object { Write-Error "$($_.Extent.File): $($_.Message)" } }
+          }
+          if ($bad) { exit 1 }
+
+      # When SignPath Foundation approves the project, add their signing step here
+      # (SignPath/github-action-submit-signing-request) to sign the .ps1 files before zipping.
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Compress-Archive -Path windows/*, print/*, LICENSE, PRIVACY.md, TRADEMARKS.md -DestinationPath dist/DozzleWatch-Windows-${{ github.ref_name }}.zip
+          Compress-Archive -Path browser/* -DestinationPath dist/DozzleWatch-BrowserAddon-${{ github.ref_name }}.zip
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

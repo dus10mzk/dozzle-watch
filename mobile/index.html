@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4995D9">
+<meta name="description" content="Free scam helper from 2MRW VRSE. Nothing you check leaves your phone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Dozzle Watch</title>
+<style>
+/* VOICE: calm, kind, plain words for people new to tech
+   IDEA: a friendly guide on a big-button phone, like a medical-alert remote
+   PICTURE: Dozzle's face changing colour like a traffic light
+   COLOUR and TYPE: sky blue ground, white cards, red/yellow/green results; system font, large sizes
+   LAYOUT: one task per screen, giant buttons, bottom bar with four places */
+:root{--sky:#4995D9;--y:#FFC93C;--o:#FF8A3D;--r:#E5394F;--p:#7B4FD0;--g:#1F9D5A;--ink:#1d2433;--soft:#f2f6fc;--line:#dbe3ef}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--soft);font-size:19px;line-height:1.45;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+body.big{font-size:23px}
+header{background:var(--sky);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-size:.62em;font-weight:800;letter-spacing:.06em;opacity:.92}
+h1{margin:0;font-size:1.3em}
+.chip{background:rgba(255,255,255,.2);border:2px solid #fff;color:#fff;border-radius:999px;min-height:44px;min-width:52px;padding:4px 12px;font:inherit;font-size:.72em;font-weight:800;cursor:pointer}
+.chip.on{background:#fff;color:var(--sky)}
+.trail{display:flex;height:8px;margin-top:10px}.trail i{flex:1}
+.trail i:nth-child(1){background:var(--y)}.trail i:nth-child(2){background:var(--o)}.trail i:nth-child(3){background:#FF4F6D}.trail i:nth-child(4){background:#8E5BD9}
+main{padding:16px;max-width:600px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.hero{display:flex;gap:10px;align-items:flex-end;margin-bottom:14px}
+.hero .dz{width:84px;height:84px;flex:none}
+.say{background:#fff;border-radius:18px;padding:12px 14px;position:relative;flex:1;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.say:before{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.big-btn{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:22px;padding:18px;margin:0 0 14px;font:inherit;font-weight:800;font-size:1.15em;color:#fff;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12);text-decoration:none;min-height:96px}
+.big-btn svg{width:56px;height:56px;flex:none}
+.big-btn small{display:block;font-weight:600;font-size:.7em;opacity:.95}
+.b-check{background:var(--p)}.b-worry{background:var(--r)}.b-person{background:var(--g)}.b-sky{background:var(--sky)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link-btn{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 10px;font:inherit;font-weight:700;color:var(--ink);text-align:center;cursor:pointer;min-height:64px}
+textarea,input[type=text],input[type=tel]{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:4px solid var(--y);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;color:#fff;background:var(--p);cursor:pointer;margin-top:12px;text-align:center;text-decoration:none;min-height:60px}
+.btn.alt{background:var(--sky)}.btn.green{background:var(--g)}.btn.red{background:var(--r)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line)}
+.tip{background:#fff7df;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:.9em}
+.or{text-align:center;color:#6b7280;font-weight:700;margin:14px 0 8px}
+.status{margin-top:10px;font-weight:700;color:var(--p)}
+.light{border-radius:26px;padding:22px 18px;text-align:center;color:#fff;margin-bottom:14px}
+.light .dz{width:120px;height:120px;background:#fff;border-radius:50%;padding:8px;margin:0 auto 10px;display:block}
+.light h2{margin:0 0 8px;font-size:1.45em;line-height:1.15}
+.light p{margin:0;font-size:1em}
+.red{background:var(--r)}.yellow{background:#F2B705;color:#1d2433}.green-bg{background:var(--g)}
+.yellow h2,.yellow p{color:#1d2433}
+details{background:#fff;border-radius:16px;margin:10px 0;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+details li{margin:6px 0}
+.q{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.q h2{font-size:1.25em;margin:0 0 6px;line-height:1.25}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--p)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.yn button{border:0;border-radius:18px;min-height:84px;font:inherit;font-size:1.3em;font-weight:900;color:#fff;cursor:pointer}
+.yn .yes{background:var(--r)}.yn .no{background:var(--g)}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.steps .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--r);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card h3{margin:0 0 6px}
+label{display:block;font-weight:800;margin:12px 0 6px}
+.check-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:700}
+.check-row input{width:30px;height:30px}
+.muted{color:#5b6472;font-size:.85em}
+.flag{border-left:8px solid var(--r);background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.flag b{display:block}
+.num{font-size:1.2em;font-weight:900;letter-spacing:.02em}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e8f0;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px 10px;font:inherit;font-size:.68em;font-weight:800;color:#5b6472;cursor:pointer;min-height:64px}
+nav svg{display:block;width:30px;height:30px;margin:0 auto 2px}
+nav button.on{color:var(--p)}
+.quest{background:#fff;border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border-left:8px solid var(--line)}
+.quest.done{border-left-color:var(--g)}
+.quest h3{margin:0 0 4px;font-size:1em}
+.quest .st{font-weight:800;color:var(--g)}
+.quest details{box-shadow:none;padding:6px 0;margin:4px 0}
+.quest button{margin-top:8px}
+a{color:#1a5fd0}
+@media (prefers-reduced-motion:no-preference){.light .dz{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="dozzle">
+      <path d="M52 92 L40 22 L95 66 Z" fill="#E8742A"/><path d="M56 84 L50 40 L84 68 Z" fill="#FFD7B0"/>
+      <path d="M138 64 C162 50 186 62 180 96 C176 122 158 132 148 120 C142 108 150 92 138 64 Z" fill="#C85A1E"/>
+      <ellipse cx="100" cy="112" rx="64" ry="58" fill="#F39A3D"/><ellipse cx="100" cy="140" rx="40" ry="28" fill="#FFE8CF"/>
+      <path d="M100 58 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" fill="#FFC93C"/>
+      <ellipse cx="76" cy="108" rx="15" ry="17" fill="#fff"/><ellipse cx="124" cy="108" rx="15" ry="17" fill="#fff"/>
+      <ellipse cx="78" cy="111" rx="9" ry="11" fill="#2a1b3d"/><ellipse cx="122" cy="111" rx="9" ry="11" fill="#2a1b3d"/>
+      <circle cx="81" cy="106" r="3.5" fill="#fff"/><circle cx="125" cy="106" r="3.5" fill="#fff"/>
+      <ellipse cx="100" cy="132" rx="9" ry="6.5" fill="#2a1b3d"/>
+    </g>
+    <path id="smile" d="M88 145 Q100 156 112 145" stroke="#2a1b3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path id="frown" d="M88 152 Q100 141 112 152" stroke="#2a1b3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path id="flat" d="M89 148 L111 148" stroke="#2a1b3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </defs>
+</svg>
+
+<header>
+  <div class="row">
+    <div><div class="brand">2MRW VRSE</div><h1>Dozzle Watch</h1></div>
+    <div class="row">
+      <button class="chip" id="voiceBtn" aria-pressed="true"></button>
+      <button class="chip" id="langBtn"></button>
+      <button class="chip" id="bigBtn" aria-label="Bigger text">A+</button>
+    </div>
+  </div>
+  <div class="trail"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#smile"/></svg>
+      <div class="say" id="homeSay"></div>
+    </div>
+    <button class="big-btn b-check" data-go="check">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 40 L56 56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+      <span><span data-t="homeCheck"></span><small data-t="homeCheckSub"></small></span>
+    </button>
+    <button class="big-btn b-worry" data-go="worried">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10 C10 10 8 14 9 18 C13 34 30 51 46 55 C50 56 54 54 54 50 L54 43 L42 38 L36 44 C28 40 24 36 20 28 L26 22 L21 10 Z" fill="#fff"/></svg>
+      <span><span data-t="homeWorry"></span><small data-t="homeWorrySub"></small></span>
+    </button>
+    <a class="big-btn b-person" id="homePerson" style="display:none" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#fff"/><path d="M10 58 C12 42 22 36 32 36 C42 36 52 42 54 58 Z" fill="#fff"/></svg>
+      <span><span id="homePersonText"></span><small id="homePersonNum"></small></span>
+    </a>
+    <div class="links">
+      <button class="link-btn" data-go="help" data-t="linkScammed"></button>
+      <button class="link-btn" data-go="flags" data-t="linkFlags"></button>
+      <a class="link-btn" href="scam-sniffer.html" data-t="linkGame" style="text-decoration:none;display:flex;align-items:center;justify-content:center"></a>
+      <button class="link-btn" data-go="me" data-t="linkSetup"></button>
+      <button class="link-btn" data-go="code" data-t="linkCode"></button>
+      <button class="link-btn" data-go="quest" data-t="linkQuest"></button>
+      <button class="link-btn" data-go="friend" data-t="linkFriend" style="grid-column:1/-1"></button>
+    </div>
+    <p class="muted" id="counter" style="text-align:center;margin-top:16px"></p>
+  </section>
+
+  <!-- CHECK -->
+  <section class="view" id="v-check">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#flat"/></svg>
+      <div class="say" data-t="checkSay"></div>
+    </div>
+    <label class="big-btn b-sky" for="shot" style="margin-bottom:6px">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="56" rx="6" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="52" r="3" fill="#fff"/><path d="M22 14 H42 M22 22 H42 M22 30 H36" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      <span><span data-t="shotBtn"></span><small data-t="shotSub"></small></span>
+    </label>
+    <input type="file" id="shot" accept="image/*" style="position:absolute;left:-9999px">
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="or" data-t="or"></div>
+    <textarea id="msg" data-ph="placeholder"></textarea>
+    <div class="tip" data-t="micTip"></div>
+    <button class="btn" id="checkBtn" data-t="check"></button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="v-result">
+    <div class="light" id="light">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use id="mouth" href="#flat"/></svg>
+      <h2 id="rTitle"></h2><p id="rText"></p>
+    </div>
+    <button class="btn alt" id="hearBtn" data-t="hear"></button>
+    <a class="btn green" id="rCall" href="#" style="display:none"></a>
+    <a class="btn ghost" id="rText2" href="#" style="display:none"></a>
+    <details id="rWhy"><summary data-t="why"></summary><ul id="rList"></ul><div id="rVt"></div></details>
+    <button class="btn ghost" data-go="check" id="againBtn" data-t="again"></button>
+  </section>
+
+  <!-- WORRIED -->
+  <section class="view" id="v-worried">
+    <div id="wBox"></div>
+  </section>
+
+  <!-- HELP: I got scammed -->
+  <section class="view" id="v-help">
+    <div class="tip" data-t="calm"></div>
+    <a class="btn green" id="helpCall" href="#" style="display:none"></a>
+    <div id="helpSteps"></div>
+  </section>
+
+  <!-- FLAGS -->
+  <section class="view" id="v-flags">
+    <p data-t="flagsIntro"></p>
+    <div id="flags"></div>
+  </section>
+
+
+  <!-- FAMILY CODE WORD -->
+  <section class="view" id="v-code">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#smile"/></svg>
+      <div class="say" data-t="codeSay"></div>
+    </div>
+    <div class="card"><h3 data-t="codeWhyT"></h3><p data-t="codeWhy"></p></div>
+    <div class="card">
+      <h3 data-t="codeYoursT"></h3>
+      <div id="codeShow" class="num" style="font-size:1.6em;margin:8px 0"></div>
+      <button class="btn" id="codeMake" data-t="codeMake"></button>
+      <label for="codeOwn" data-t="codeOwnL"></label>
+      <input type="text" id="codeOwn" autocomplete="off">
+      <button class="btn green" id="codeSave" data-t="codeSave"></button>
+      <a class="btn alt" id="codeShare" href="#" style="display:none" data-t="codeShare"></a>
+      <p class="muted" data-t="codeSecret"></p>
+    </div>
+    <div class="card"><h3 data-t="codeUseT"></h3><ol class="steps" id="codeSteps"></ol></div>
+  </section>
+
+  <!-- SAFETY QUEST -->
+  <section class="view" id="v-quest">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#smile"/></svg>
+      <div class="say" id="questSay"></div>
+    </div>
+    <div class="dots" id="questDots" style="justify-content:center;margin:4px 0 12px"></div>
+    <div id="questList"></div>
+  </section>
+
+  <!-- ONLINE FRIEND -->
+  <section class="view" id="v-friend">
+    <div id="fBox"></div>
+  </section>
+  <!-- ME: helper setup -->
+  <section class="view" id="v-me">
+    <div class="card">
+      <h3 data-t="meTitle"></h3>
+      <p class="muted" data-t="meIntro"></p>
+      <label for="pName" data-t="pName"></label>
+      <input type="text" id="pName" autocomplete="off">
+      <label for="pPhone" data-t="pPhone"></label>
+      <input type="tel" id="pPhone" autocomplete="off" inputmode="tel">
+      <button class="btn green" id="saveBtn" data-t="save"></button>
+      <div class="status" id="saved" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h3 data-t="setTitle"></h3>
+      <label class="check-row"><input type="checkbox" id="optVoice"> <span data-t="optVoice"></span></label>
+      <label class="check-row"><input type="checkbox" id="optBig"> <span data-t="optBig"></span></label>
+    </div>
+    <div class="card">
+      <h3 data-t="installTitle"></h3><p data-t="installText"></p>
+    </div>
+    <div class="card"><h3 data-t="promiseTitle"></h3><ul id="promise"></ul></div>
+    <p class="muted" data-t="footer"></p>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-go="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 L16 5 L28 15 V28 H20 V20 H12 V28 H4 Z" fill="currentColor"/></svg><span data-t="navHome"></span></button>
+  <button data-go="check"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M19 19 L28 28" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span data-t="navCheck"></span></button>
+  <button data-go="help"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 21 3 16 3 11 C3 7 6 4 10 4 C13 4 15 6 16 8 C17 6 19 4 22 4 C26 4 29 7 29 11 C29 16 26 21 16 28 Z" fill="currentColor"/></svg><span data-t="navHelp"></span></button>
+  <button data-go="me"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="6" fill="currentColor"/><path d="M5 29 C6 21 11 18 16 18 C21 18 26 21 27 29 Z" fill="currentColor"/></svg><span data-t="navMe"></span></button>
+</nav>
+
+<script>
+{
+/* ================= Words (English / Spanish) ================= */
+var T = {
+en: {
+  hello: "Hi! I'm Dozzle. I help you spot scams. What do you need?",
+  homeCheck: "Check a message", homeCheckSub: "A text, email, link or picture",
+  homeWorry: "I'm worried right now", homeWorrySub: "Someone is calling or on my computer",
+  callPerson: "Call {n}", textPerson: "Text {n}", yourPerson: "My Person",
+  linkScammed: "I think I got scammed", linkFlags: "Scam warning signs", linkGame: "Practice game", linkSetup: "Set up My Person",
+  checkSay: "Show me the message. A picture of it works too!",
+  shotBtn: "Use a screenshot", shotSub: "Pick a picture of the message",
+  reading: "Dozzle is reading your picture... (this stays on your phone)", readFail: "I couldn't read that picture. Try typing the message instead.",
+  readDone: "Got it! Here's what I read. Tap the purple button to check it.",
+  or: "or type it here", placeholder: "Paste or type the message here.",
+  micTip: "Tip: tap the microphone on your keyboard to talk instead of typing.",
+  check: "Check it", empty: "Show me a message first. Use a screenshot or type it in.",
+  redT: "STOP. This looks like a scam.", redP: "Don't tap the link. Don't call back. Don't pay. If it says it's a company, use their real app or the number on your card.",
+  yelT: "Be careful. Something seems wrong.", yelP: "Don't use the link or phone number in the message. Ask someone you trust first.",
+  grnT: "I don't see scam signs.", grnP: "But if it asks for money, a code or a password, check with someone first.",
+  hear: "Hear it again", why: "Why does Dozzle think this?", again: "Check something else", vt: "Get a second opinion on the link",
+  wIntro: "Let's check together. Answer a few quick questions.",
+  qs: ["Did they ask you to put an app on your phone or computer, or to see your screen?",
+       "Did they ask you to pay with gift cards, Bitcoin, a wire, or cash in the mail?",
+       "Did they ask you to go to the bank, or tell you what to say to the bank?",
+       "Did they ask you to read them a code from a text or email?",
+       "Did they ask you to log in to your bank while they watch?",
+       "Did they say you got too much refund money and must send it back?",
+       "Did they say you are hacked, in trouble, or that police will come?",
+       "Did they tell you to keep it secret or not to hang up?"],
+  yes: "YES", no: "NO", qOf: "Question {i} of {n}",
+  wRedT: "HANG UP NOW.", wRedP: "This is a scam. You did the right thing by checking.",
+  wSteps: ["Hang up. Don't call them back.", "If they're on your computer, turn off the Wi-Fi or unplug the internet.", "Call someone you trust.", "If you paid or gave bank info, call your bank. Use the number on your card."],
+  wSay: "What to say: \"I'm hanging up now. I will call the company myself.\"",
+  wPaid: "I already paid or gave info",
+  wYelT: "Good. Still be careful.", wYelP: "Real companies don't call you about viruses, refunds or hackers. Hang up and call the number on your card or the company's real app.",
+  wHome: "Back to start",
+  calm: "<b>Take a breath. It's not your fault.</b> Scammers fool smart people every day. Do these steps one at a time.",
+  flagsIntro: "If a message or call does any of these, stop and ask someone.",
+  meTitle: "My Person", meIntro: "Pick someone you trust to call when something feels wrong. A family member can set this up for you.",
+  pName: "Their name", pPhone: "Their phone number", save: "Save", savedOk: "Saved! Their button is on the home screen now.",
+  setTitle: "Settings", optVoice: "Dozzle reads answers out loud", optBig: "Big letters",
+  installTitle: "Put Dozzle on your home screen", installText: "iPhone: tap Share, then Add to Home Screen. Android: tap the menu, then Install app. On Android you can also share a text message straight to Dozzle.",
+  promiseTitle: "Dozzle's Promise",
+  footer: "Dozzle Watch is free from 2MRW VRSE. It is not a bank or the government. If you lost money, call your bank first.",
+  navHome: "Home", navCheck: "Check", navHelp: "Help", navMe: "My Person",
+  voiceOn: "Voice on", voiceOff: "Voice off", lang: "Español",
+  smsBody: "Hi, it's me. Dozzle Watch thinks I might be getting scammed. Can you call me?",
+  linkCode: "Family code word", linkQuest: "Safety Quest", linkFriend: "Is my online friend real?",
+  counter: "Dozzle has spotted {n} possible scams for you. Everything stays on this phone.",
+  codeSay: "Let's make a secret family code word!",
+  codeWhyT: "Why?", codeWhy: "Scammers can copy a loved one's voice with a computer. They call crying: \"Grandma, I'm in trouble, send money!\" A code word only your family knows proves it's really them.",
+  codeYoursT: "Your family code word", codeNone: "(none yet)", codeMake: "Make one for me", codeOwnL: "Or type your own", codeSave: "Save code word",
+  codeShare: "Send it to my family", codeSecret: "Only share it with close family, in person or by text. Never post it online.",
+  codeUseT: "If someone calls asking for money",
+  codeUse: ["Ask them: \"What's our code word?\"", "No code word? Hang up.", "Call them back on the number you already have for them.", "Still unsure? Call My Person."],
+  codeSms: "Our family code word for phone emergencies is: {w}. If anyone calls asking for money, ask for it. Don't share it.",
+  questSay: "Finish quests to protect yourself and earn badges! You have {d} of {n}.",
+  ranks: ["Pup in Training", "Keen Nose", "Star Sniffer", "North Star Guardian"],
+  rankIs: "Your rank: {r}",
+  how: "Show me how", did: "I did it", undo: "Not done yet", doneL: "Done!",
+  quests: [
+    ["Pick My Person", "Someone to call when something feels wrong.", "Tap \"My Person\" at the bottom and save their name and number.", "person"],
+    ["Make a family code word", "Stops fake \"family emergency\" calls.", "Tap \"Family code word\" on the home screen.", "code"],
+    ["Turn on spam-call blocking", "Free from your phone and phone company.", "AT&T: ActiveArmor app. Verizon: Call Filter app. T-Mobile: Scam Shield app. All have a free version. Android phones also have \"Caller ID & spam\" in the Phone app settings.", ""],
+    ["Silence calls from strangers", "Unknown numbers go to voicemail. Real callers leave a message.", "iPhone: open Settings, then Phone, and turn on Silence (or Screen) Unknown Callers. Android: open the Phone app, Settings, and look for Call Screen or Caller ID & spam. Names vary by phone.", ""],
+    ["Turn on two-step sign-in for your email", "Even if someone steals your password, they can't get in.", "Gmail: myaccount.google.com/security. Outlook/Hotmail: account.microsoft.com/security. Ask My Person to help - it takes 5 minutes.", ""],
+    ["Freeze your credit (free)", "Stops strangers opening loans or cards in your name.", "Do all three: equifax.com, experian.com and transunion.com - search \"credit freeze\" on each. You can unfreeze any time.", ""],
+    ["Join the Do Not Call list", "Fewer sales calls, so scam calls stand out.", "Go to donotcall.gov. Scammers ignore it, so any \"company\" that still calls is extra suspicious.", ""],
+    ["Clean up people-search sites", "Scammers look you up to sound convincing.", "Search your name and city. Sites that show your address and phone usually have an \"opt out\" or \"remove my info\" link at the bottom. Do the top few.", ""],
+    ["Put Dozzle on your computer", "Dozzle Guard warns you if a remote-control app starts.", "On your Windows computer, run \"Install Dozzle Guard\" from the Dozzle Watch download, and add the Dozzle Watch browser add-on.", ""],
+    ["Become a Star Sniffer", "Practice makes you hard to fool.", "Play the practice game until you score 8 or more out of 10.", "game"]
+  ],
+  fIntro: "Met someone online? Let's check if they're real. Answer honestly - no one sees this.",
+  fqs: ["Have you only met them online or by phone, never in person?",
+        "Do they always have a reason they can't video chat?",
+        "Did they say \"I love you\" or talk about a future together very fast?",
+        "Have they talked about crypto, investing, or a special trading app?",
+        "Have they asked for money, gift cards, or help with a fee, ticket, customs or a hospital bill?",
+        "Do they want to keep things secret from your family or friends?",
+        "Did they move you from a dating site or social media to WhatsApp or Telegram?",
+        "Do their photos look like a model or too perfect?"],
+  fRedT: "This looks like a romance or investment scam.", fRedP: "Please don't send money, crypto or gift cards. Talk to someone you trust today. It's not your fault - these scammers are very good.",
+  fYelT: "Be careful.", fYelP: "Some signs worry me. Keep money out of it, and ask them to video chat.",
+  fGrnT: "I don't see big warning signs.", fGrnP: "Still: never send money to someone you haven't met in person.",
+  fCheck: "Check their photos", fCheckP: "Search their photo to see if it belongs to someone else:",
+  again2: "Start over"
+},
+es: {
+  hello: "¡Hola! Soy Dozzle. Te ayudo a detectar estafas. ¿Qué necesitas?",
+  homeCheck: "Revisar un mensaje", homeCheckSub: "Un texto, correo, enlace o foto",
+  homeWorry: "Estoy preocupado ahora", homeWorrySub: "Alguien me llama o está en mi computadora",
+  callPerson: "Llamar a {n}", textPerson: "Escribir a {n}", yourPerson: "Mi Persona",
+  linkScammed: "Creo que me estafaron", linkFlags: "Señales de estafa", linkGame: "Juego de práctica", linkSetup: "Elegir Mi Persona",
+  checkSay: "Muéstrame el mensaje. ¡Una foto también sirve!",
+  shotBtn: "Usar una captura", shotSub: "Elige una foto del mensaje",
+  reading: "Dozzle está leyendo tu foto... (se queda en tu teléfono)", readFail: "No pude leer esa foto. Intenta escribir el mensaje.",
+  readDone: "¡Listo! Esto es lo que leí. Toca el botón morado para revisarlo.",
+  or: "o escríbelo aquí", placeholder: "Pega o escribe el mensaje aquí.",
+  micTip: "Consejo: toca el micrófono de tu teclado para hablar en vez de escribir.",
+  check: "Revisarlo", empty: "Primero muéstrame un mensaje. Usa una captura o escríbelo.",
+  redT: "ALTO. Esto parece una estafa.", redP: "No toques el enlace. No devuelvas la llamada. No pagues. Si dice ser una empresa, usa su app real o el número de tu tarjeta.",
+  yelT: "Cuidado. Algo no está bien.", yelP: "No uses el enlace ni el número del mensaje. Primero pregunta a alguien de confianza.",
+  grnT: "No veo señales de estafa.", grnP: "Pero si te pide dinero, un código o una contraseña, consulta con alguien primero.",
+  hear: "Escuchar otra vez", why: "¿Por qué lo piensa Dozzle?", again: "Revisar otra cosa", vt: "Segunda opinión sobre el enlace",
+  wIntro: "Revisemos juntos. Contesta unas preguntas rápidas.",
+  qs: ["¿Te pidieron instalar una app en tu teléfono o computadora, o ver tu pantalla?",
+       "¿Te pidieron pagar con tarjetas de regalo, Bitcoin, transferencia o efectivo por correo?",
+       "¿Te pidieron ir al banco, o te dijeron qué decirle al banco?",
+       "¿Te pidieron leerles un código de un mensaje o correo?",
+       "¿Te pidieron entrar a tu banco mientras ellos miran?",
+       "¿Te dijeron que te reembolsaron de más y que debes devolverlo?",
+       "¿Te dijeron que te hackearon, que estás en problemas o que vendrá la policía?",
+       "¿Te dijeron que lo guardes en secreto o que no cuelgues?"],
+  yes: "SÍ", no: "NO", qOf: "Pregunta {i} de {n}",
+  wRedT: "CUELGA YA.", wRedP: "Esto es una estafa. Hiciste bien en revisar.",
+  wSteps: ["Cuelga. No les devuelvas la llamada.", "Si están en tu computadora, apaga el Wi-Fi o desconecta el internet.", "Llama a alguien de confianza.", "Si pagaste o diste datos del banco, llama a tu banco. Usa el número de tu tarjeta."],
+  wSay: "Qué decir: \"Voy a colgar. Yo llamaré a la empresa por mi cuenta.\"",
+  wPaid: "Ya pagué o di mis datos",
+  wYelT: "Bien. Aun así, ten cuidado.", wYelP: "Las empresas reales no te llaman por virus, reembolsos o hackers. Cuelga y llama al número de tu tarjeta o a la app real de la empresa.",
+  wHome: "Volver al inicio",
+  calm: "<b>Respira. No es tu culpa.</b> Los estafadores engañan a gente inteligente todos los días. Haz estos pasos uno por uno.",
+  flagsIntro: "Si un mensaje o llamada hace algo de esto, detente y pregunta a alguien.",
+  meTitle: "Mi Persona", meIntro: "Elige a alguien de confianza para llamar cuando algo no se sienta bien. Un familiar puede configurarlo por ti.",
+  pName: "Su nombre", pPhone: "Su número de teléfono", save: "Guardar", savedOk: "¡Guardado! Su botón ya está en la pantalla de inicio.",
+  setTitle: "Ajustes", optVoice: "Dozzle lee las respuestas en voz alta", optBig: "Letras grandes",
+  installTitle: "Pon a Dozzle en tu pantalla de inicio", installText: "iPhone: toca Compartir y luego Agregar a inicio. Android: toca el menú y luego Instalar app. En Android también puedes compartir un mensaje directo a Dozzle.",
+  promiseTitle: "La promesa de Dozzle",
+  footer: "Dozzle Watch es gratis de 2MRW VRSE. No es un banco ni el gobierno. Si perdiste dinero, llama primero a tu banco.",
+  navHome: "Inicio", navCheck: "Revisar", navHelp: "Ayuda", navMe: "Mi Persona",
+  voiceOn: "Voz sí", voiceOff: "Voz no", lang: "English",
+  smsBody: "Hola, soy yo. Dozzle Watch cree que me quieren estafar. ¿Me puedes llamar?",
+  linkCode: "Palabra clave familiar", linkQuest: "Misiones de seguridad", linkFriend: "¿Mi amigo en línea es real?",
+  counter: "Dozzle ha detectado {n} posibles estafas por ti. Todo se queda en este teléfono.",
+  codeSay: "¡Hagamos una palabra clave secreta de la familia!",
+  codeWhyT: "¿Por qué?", codeWhy: "Los estafadores pueden copiar la voz de un ser querido con una computadora. Llaman llorando: \"¡Abuela, estoy en problemas, manda dinero!\" Una palabra clave que solo tu familia conoce prueba que de verdad son ellos.",
+  codeYoursT: "Tu palabra clave familiar", codeNone: "(todavía no hay)", codeMake: "Créala por mí", codeOwnL: "O escribe la tuya", codeSave: "Guardar palabra clave",
+  codeShare: "Enviarla a mi familia", codeSecret: "Compártela solo con familia cercana, en persona o por mensaje. Nunca la publiques en internet.",
+  codeUseT: "Si alguien llama pidiendo dinero",
+  codeUse: ["Pregúntale: \"¿Cuál es nuestra palabra clave?\"", "¿No la sabe? Cuelga.", "Llámale al número que ya tienes de esa persona.", "¿Sigues con dudas? Llama a Mi Persona."],
+  codeSms: "Nuestra palabra clave familiar para emergencias por teléfono es: {w}. Si alguien llama pidiendo dinero, pídela. No la compartas.",
+  questSay: "¡Completa misiones para protegerte y ganar insignias! Llevas {d} de {n}.",
+  ranks: ["Cachorro en entrenamiento", "Buen olfato", "Olfateador estrella", "Guardián de la Estrella del Norte"],
+  rankIs: "Tu rango: {r}",
+  how: "Muéstrame cómo", did: "Ya lo hice", undo: "Aún no", doneL: "¡Listo!",
+  quests: [
+    ["Elige a Mi Persona", "Alguien a quien llamar cuando algo no se siente bien.", "Toca \"Mi Persona\" abajo y guarda su nombre y número.", "person"],
+    ["Crea una palabra clave familiar", "Detiene llamadas falsas de \"emergencia familiar\".", "Toca \"Palabra clave familiar\" en el inicio.", "code"],
+    ["Activa el bloqueo de llamadas spam", "Gratis de tu teléfono y tu compañía.", "AT&T: app ActiveArmor. Verizon: app Call Filter. T-Mobile: app Scam Shield. Todas tienen versión gratis. Los Android también tienen \"Identificador y spam\" en los ajustes de la app Teléfono.", ""],
+    ["Silencia llamadas de desconocidos", "Los números desconocidos van al buzón. Quien llama de verdad deja mensaje.", "iPhone: abre Ajustes, luego Teléfono, y activa Silenciar (o Filtrar) llamadas desconocidas. Android: abre la app Teléfono, Ajustes, y busca Filtrar llamadas o Identificador y spam. Los nombres cambian según el teléfono.", ""],
+    ["Activa la verificación en dos pasos en tu correo", "Aunque roben tu contraseña, no pueden entrar.", "Gmail: myaccount.google.com/security. Outlook/Hotmail: account.microsoft.com/security. Pide ayuda a Mi Persona: toma 5 minutos.", ""],
+    ["Congela tu crédito (gratis)", "Evita que abran préstamos o tarjetas a tu nombre.", "Haz las tres: equifax.com, experian.com y transunion.com - busca \"credit freeze\" en cada una. Puedes descongelar cuando quieras.", ""],
+    ["Únete a la lista No Llame", "Menos llamadas de ventas, así las de estafa resaltan.", "Ve a donotcall.gov. Los estafadores la ignoran, así que cualquier \"empresa\" que siga llamando es aún más sospechosa.", ""],
+    ["Limpia los sitios de búsqueda de personas", "Los estafadores te buscan para sonar convincentes.", "Busca tu nombre y ciudad. Los sitios que muestran tu dirección y teléfono suelen tener un enlace \"opt out\" o \"remove my info\" abajo. Haz los primeros.", ""],
+    ["Pon a Dozzle en tu computadora", "Dozzle Guard te avisa si se abre una app de control remoto.", "En tu computadora Windows, ejecuta \"Install Dozzle Guard\" de la descarga de Dozzle Watch y agrega la extensión del navegador.", ""],
+    ["Conviértete en Olfateador estrella", "Practicar te hace difícil de engañar.", "Juega el juego de práctica hasta sacar 8 o más de 10.", "game"]
+  ],
+  fIntro: "¿Conociste a alguien en línea? Revisemos si es real. Contesta con sinceridad: nadie lo ve.",
+  fqs: ["¿Solo lo conoces en línea o por teléfono, nunca en persona?",
+        "¿Siempre tiene una excusa para no hacer videollamada?",
+        "¿Te dijo \"te amo\" o habló de un futuro juntos muy rápido?",
+        "¿Te ha hablado de cripto, inversiones o una app especial para invertir?",
+        "¿Te ha pedido dinero, tarjetas de regalo o ayuda con un cargo, boleto, aduana o cuenta de hospital?",
+        "¿Quiere mantener la relación en secreto de tu familia o amigos?",
+        "¿Te pasó de una app de citas o red social a WhatsApp o Telegram?",
+        "¿Sus fotos parecen de modelo o demasiado perfectas?"],
+  fRedT: "Esto parece una estafa romántica o de inversión.", fRedP: "Por favor no mandes dinero, cripto ni tarjetas de regalo. Habla hoy con alguien de confianza. No es tu culpa: estos estafadores son muy buenos.",
+  fYelT: "Ten cuidado.", fYelP: "Algunas señales me preocupan. No mezcles dinero y pídele una videollamada.",
+  fGrnT: "No veo grandes señales de alerta.", fGrnP: "Aun así: nunca mandes dinero a alguien que no conoces en persona.",
+  fCheck: "Revisar sus fotos", fCheckP: "Busca su foto para ver si es de otra persona:",
+  again2: "Empezar de nuevo"
+}};
+
+var HELP = {
+en: [
+ ["1. Stop talking to them", "Hang up. Don't reply. Block the number. If someone else calls offering to \"get your money back,\" that's the same scammers."],
+ ["2. If you paid or gave bank or card info", "Call your bank right now. Use the number on the back of your card, not a number from the message. Gift cards: call the number on the back of the card and ask them to freeze it."],
+ ["3. If you gave a password or a code", "Change that password now, starting with your email. Ask someone you trust to help you turn on two-step sign-in."],
+ ["4. If they were on your computer or phone", "Turn off the Wi-Fi. Delete the app they had you install (AnyDesk, TeamViewer and others). Run a virus scan. Change passwords from a different phone or computer."],
+ ["5. If they got your Social Security number", "Freeze your credit at Equifax, Experian and TransUnion. It's free. Then visit <a href=\"https://www.identitytheft.gov/\" target=\"_blank\" rel=\"noopener\">IdentityTheft.gov</a>."],
+ ["6. Report it", "<a href=\"https://reportfraud.ftc.gov/\" target=\"_blank\" rel=\"noopener\">ReportFraud.ftc.gov</a> &middot; <a href=\"https://www.ic3.gov/\" target=\"_blank\" rel=\"noopener\">IC3.gov</a> &middot; Forward scam texts to <b>7726</b>."],
+ ["7. Talk to a real person", "AARP Fraud Watch Helpline: <a href=\"tel:18779083360\" class=\"num\">877-908-3360</a>. Free for everyone. Monday to Friday, 8 a.m. to 8 p.m. Eastern."]
+],
+es: [
+ ["1. Deja de hablar con ellos", "Cuelga. No respondas. Bloquea el número. Si alguien más llama ofreciendo \"recuperar tu dinero\", son los mismos estafadores."],
+ ["2. Si pagaste o diste datos del banco o tarjeta", "Llama a tu banco ahora mismo. Usa el número de atrás de tu tarjeta, no uno del mensaje. Tarjetas de regalo: llama al número de atrás de la tarjeta y pide que la congelen."],
+ ["3. Si diste una contraseña o un código", "Cambia esa contraseña ya, empezando por tu correo. Pide a alguien de confianza que te ayude a activar la verificación en dos pasos."],
+ ["4. Si estuvieron en tu computadora o teléfono", "Apaga el Wi-Fi. Borra la app que te pidieron instalar (AnyDesk, TeamViewer y otras). Haz un análisis de virus. Cambia tus contraseñas desde otro teléfono o computadora."],
+ ["5. Si obtuvieron tu número de Seguro Social", "Congela tu crédito en Equifax, Experian y TransUnion. Es gratis. Luego visita <a href=\"https://www.robodeidentidad.gov/\" target=\"_blank\" rel=\"noopener\">RobodeIdentidad.gov</a>."],
+ ["6. Repórtalo", "<a href=\"https://reportefraude.ftc.gov/\" target=\"_blank\" rel=\"noopener\">ReporteFraude.ftc.gov</a> &middot; <a href=\"https://www.ic3.gov/\" target=\"_blank\" rel=\"noopener\">IC3.gov</a> &middot; Reenvía los mensajes de estafa al <b>7726</b>."],
+ ["7. Habla con una persona", "Línea de ayuda de AARP Fraud Watch: <a href=\"tel:18779083360\" class=\"num\">877-908-3360</a>. Gratis para todos. Lunes a viernes, 8 a.m. a 8 p.m. hora del Este."]
+]};
+var FLAGS = {
+en: [["It rushes you","\"Act now,\" \"final notice,\" \"within 24 hours.\""],["It asks for a code","Never share a code that was sent to you. Not even with \"the bank.\""],["It wants gift cards, Bitcoin, wire or cash","Real companies never ask for these."],["A pop-up says \"call this number\"","Real virus warnings never have a phone number. Close it."],["Someone wants to see your screen","Never let a caller control your phone or computer."],["They say you got too much refund money","Your screen can be faked. Check your bank on your own phone."],["They tell you what to say to the bank","That is always a scam. Tell the bank teller the truth."],["They want you on Telegram or WhatsApp","Scammers move you there to hide."],["A job asks you to pay a fee","Real jobs pay you. You don't pay them."]],
+es: [["Te apura","\"Actúa ya\", \"último aviso\", \"en 24 horas\"."],["Te pide un código","Nunca compartas un código que te enviaron. Ni con \"el banco\"."],["Quiere tarjetas de regalo, Bitcoin, transferencias o efectivo","Las empresas reales nunca piden esto."],["Una ventana dice \"llama a este número\"","Las alertas de virus reales nunca tienen teléfono. Ciérrala."],["Alguien quiere ver tu pantalla","Nunca dejes que alguien que te llamó controle tu teléfono o computadora."],["Dicen que te reembolsaron de más","Tu pantalla puede ser falsa. Revisa tu banco en tu propio teléfono."],["Te dicen qué decirle al banco","Eso siempre es estafa. Dile la verdad al cajero."],["Te quieren pasar a Telegram o WhatsApp","Los estafadores te llevan ahí para esconderse."],["Un trabajo te pide pagar una cuota","Los trabajos reales te pagan a ti. Tú no les pagas."]]};
+var PROMISE = { en: ["Free. No ads. Nothing to buy.","Nothing you check leaves your phone. Pictures are read right on your phone.","We never sell data.","We will never ask for passwords, codes, crypto or money."],
+                es: ["Gratis. Sin anuncios. Nada que comprar.","Nada de lo que revisas sale de tu teléfono. Las fotos se leen en tu teléfono.","Nunca vendemos datos.","Nunca te pediremos contraseñas, códigos, cripto ni dinero."] };
+
+var SHORTENERS = ['bit.ly','tinyurl.com','t.co','rb.gy','is.gd','cutt.ly','ow.ly','shorturl.at','tiny.cc','s.id','buff.ly','rebrand.ly','t.ly','qrco.de'];
+var RISKY_TLDS = ['top','xyz','zip','mov','click','icu','buzz','rest','cam','sbs','cfd','live','info','online','site','support','vip','lol','monster','quest','cyou','bond','win','loan'];
+var BRANDS = {
+  paypal:['paypal.com'], amazon:['amazon.com','amazon.co.uk','amzn.to'], apple:['apple.com','icloud.com'],
+  microsoft:['microsoft.com','live.com','office.com','outlook.com'], netflix:['netflix.com'],
+  usps:['usps.com'], ups:['ups.com'], fedex:['fedex.com'], dhl:['dhl.com'], irs:['irs.gov'],
+  chase:['chase.com'], wellsfargo:['wellsfargo.com'], bankofamerica:['bankofamerica.com'],
+  coinbase:['coinbase.com'], venmo:['venmo.com'], cashapp:['cash.app'], walmart:['walmart.com'],
+  costco:['costco.com'], ezpass:['e-zpassny.com','ezpassnj.com','e-zpassiag.com'], verizon:['verizon.com'],
+  att:['att.com'], tmobile:['t-mobile.com'], facebook:['facebook.com'], instagram:['instagram.com'], google:['google.com']
+};
+var TEXT_RULES = [
+  [/\b(urgent|immediately|within 24 hours|final notice|act now|pay now|last chance|expires? today)\b|urgente|inmediatamente|en 24 horas|último aviso|ultimo aviso|actúa ahora|paga ahora|última oportunidad/i, 2,
+   'Pushes you to hurry. Scammers want you to act before you think.', 'Te apura. Los estafadores quieren que actúes antes de pensar.'],
+  [/\b(suspend(ed)?|locked|disabled|unusual (sign-?in|activity)|verify your (account|identity))\b|suspendid[ao]|bloquead[ao]|actividad inusual|verifica tu (cuenta|identidad)/i, 2,
+   'Threatens your account so you panic.', 'Amenaza tu cuenta para que entres en pánico.'],
+  [/gift ?cards?|itunes card|google play card|steam card|tarjetas? de regalo/i, 3,
+   'Asks for gift cards. Real companies and agencies never ask for payment in gift cards.', 'Pide tarjetas de regalo. Las empresas y agencias reales nunca cobran así.'],
+  [/wire transfer|zelle|western union|bitcoin|crypto|usdt|seed phrase|transferencia|cripto/i, 2,
+   'Mentions payment that is hard or impossible to get back.', 'Menciona un pago difícil o imposible de recuperar.'],
+  [/(you('ve| have)? won|winner|prize|lottery|claim your)|ganaste|ganador|premio|lotería|loteria|reclama tu/i, 2,
+   'Promises a prize you did not enter for.', 'Promete un premio en el que no participaste.'],
+  [/(package|parcel|shipment|delivery)[\s\S]{0,60}(held|hold|unable|failed|incomplete|redeliver|address|fee)|(paquete|envío|envio|entrega)[\s\S]{0,60}(retenid|pendiente|fallid|incomplet|dirección|direccion|tarifa)/i, 3,
+   'Fake delivery problem. One of the most common scam texts going.', 'Falso problema de entrega. Uno de los mensajes de estafa más comunes.'],
+  [/\btoll\b|unpaid (balance|fee|invoice)|outstanding (balance|fee)|peaje|saldo pendiente|cargo pendiente|multa/i, 2,
+   'Claims you owe a toll or fee.', 'Dice que debes un peaje o un cargo.'],
+  [/(verification|security|one[- ]time|login) code|\bOTP\b|código de (verificación|verificacion|seguridad|acceso)/i, 3,
+   'Mentions a code. Never share a code someone sends you.', 'Menciona un código. Nunca compartas un código que te envíen.'],
+  [/password|social security|\bssn\b|bank (details|account)|card number|\bpin\b|contraseña|seguro social|número de tarjeta|numero de tarjeta|cuenta bancaria/i, 3,
+   'Asks for sensitive personal or bank info.', 'Pide datos personales o bancarios delicados.'],
+  [/\b(refund|overpaid|overcharged)\b|reembolso/i, 1, 'Uses refund bait.', 'Usa un reembolso como carnada.'],
+  [/(job|work from home|remote work)[\s\S]{0,40}(\$|per (day|hour)|earn)|(trabajo|empleo)[\s\S]{0,40}(\$|por (día|dia|hora)|gana)/i, 2,
+   'Too-good-to-be-true job offer.', 'Oferta de trabajo demasiado buena para ser verdad.'],
+  [/hi (mom|dad|mum)|new number|lost my phone|hola (mamá|mama|papá|papa|ma)\b|número nuevo|numero nuevo|perdí mi (teléfono|celular)/i, 3,
+   '"New number" family impersonation trick.', 'Truco de "número nuevo" haciéndose pasar por familiar.'],
+  [/remote (access|support)|anydesk|teamviewer|ultraviewer|quick ?assist|acceso remoto/i, 3,
+   'Asks you to let someone control your device.', 'Pide que dejes que alguien controle tu equipo.'],
+  [/(click|tap) (the |this |below )?link|(haz clic|toca|da clic)( en)?( el| este)? enlace/i, 1,
+   'Pushes you to click a link.', 'Te presiona para tocar un enlace.']
+];
+function L(en, es){ return lang === 'es' ? es : en; }
+function baseDomain(h){
+  var p = h.split('.'); var last2 = p.slice(-2).join('.');
+  var twoPart = ['co.uk','com.au','co.nz','co.jp','com.br','co.in','com.mx'];
+  if (p.length > 2 && twoPart.indexOf(last2) >= 0) return p.slice(-3).join('.');
+  return last2;
+}
+function findLinks(text){
+  var re = /(https?:\/\/[^\s<>"']+)|(\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"']*)?)/gi, out = [], m;
+  while ((m = re.exec(text)) !== null) {
+    var s = m[0].replace(/[).,!?]+$/, '');
+    if (text.charAt(m.index - 1) === '@') continue;
+    if (!/[a-z]/i.test(s.split('/')[0].split('.').pop())) continue;
+    out.push(s);
+  }
+  return out;
+}
+function checkLink(u, add){
+  var url; try { url = new URL(/^https?:\/\//i.test(u) ? u : 'http://' + u); } catch(e){ return; }
+  var host = url.hostname.toLowerCase(), base = baseDomain(host), tld = host.split('.').pop(), h = host + ': ';
+  if (SHORTENERS.indexOf(base) >= 0 || SHORTENERS.indexOf(host) >= 0) add(2, h + L('a link shortener hides where it really goes.', 'un acortador de enlaces esconde a dónde lleva de verdad.'));
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) add(3, h + L('a bare number address instead of a real website name.', 'una dirección de puros números en vez de un nombre de sitio real.'));
+  if (host.indexOf('xn--') >= 0) add(3, h + L('uses look-alike letters that can imitate a real site.', 'usa letras parecidas para imitar un sitio real.'));
+  if (RISKY_TLDS.indexOf(tld) >= 0) add(2, h + L('ends in .' + tld + ', which scammers use a lot because it is cheap.', 'termina en .' + tld + ', muy usado por estafadores porque es barato.'));
+  if (u.indexOf('@') >= 0) add(3, h + L('has an @ trick that can hide the real destination.', 'tiene un truco con @ que puede esconder el destino real.'));
+  if (/^http:\/\//i.test(u)) add(1, h + L('is not using a secure (https) connection.', 'no usa una conexión segura (https).'));
+  if ((base.split('.')[0].match(/-/g) || []).length >= 2) add(1, h + L('has a long hyphenated name, common in fake sites.', 'tiene un nombre largo con guiones, común en sitios falsos.'));
+  if (host.split('.').length >= 5) add(1, h + L('has an unusually long chain of sub-names.', 'tiene una cadena de subnombres inusualmente larga.'));
+  var tokens = host.split(/[.-]/);
+  for (var brand in BRANDS) {
+    if (tokens.indexOf(brand) >= 0) {
+      var legit = BRANDS[brand].some(function(d){ return host === d || host.slice(-(d.length + 1)) === '.' + d; });
+      if (!legit) add(4, h + L('uses the name "' + brand.toUpperCase() + '" but is NOT their real website.', 'usa el nombre "' + brand.toUpperCase() + '" pero NO es su sitio real.'));
+    }
+  }
+}
+function analyze(text){
+  var score = 0, reasons = [];
+  var hiFlag = false;
+  function add(w, r){ score += w; reasons.push(r); if (w >= 4) hiFlag = true; }
+  TEXT_RULES.forEach(function(rule){ if (rule[0].test(text)) add(rule[1], L(rule[2], rule[3])); });
+  var links = findLinks(text);
+  links.forEach(function(l){ checkLink(l, add); });
+  return { score: score, level: (score >= 5 || hiFlag) ? 'high' : (score >= 2 ? 'med' : 'low'), reasons: reasons, links: links };
+}
+
+
+TEXT_RULES.push(
+  [/(message|text|contact|chat|add|write)( me| us)? on (telegram|whatsapp|signal)|t\.me\/|(escríbeme|contáctame|agrégame) (por|en) (telegram|whatsapp)/i, 2,
+   'Moves you to Telegram or WhatsApp. Scammers do this to hide.', 'Te pide pasar a Telegram o WhatsApp. Los estafadores lo hacen para esconderse.'],
+  [/press (1|one)\b|presione (el )?1|marque (el )?1/i, 2, 'Robocall "press 1" trick.', 'Truco de llamada automática "marque 1".'],
+  [/license key|activation (key|code)|network protection|firewall (plan|package)|out of warranty|support (plan|package)|clave de licencia|fuera de garantía/i, 2,
+   'Sells fake tech "licenses" or protection plans.', 'Vende "licencias" o planes de protección falsos.'],
+  [/(refund(ed)?|sent|deposited|credited)[\s\S]{0,40}(too much|extra|by mistake)|send (it|the (money|difference)) back|devolver la diferencia|de más por error/i, 4,
+   'Fake refund mistake. Your screen can be faked. Check your bank on your own phone.', 'Falso error de reembolso. Tu pantalla puede ser falsa. Revisa tu banco en tu propio teléfono.'],
+  [/gold bars?|cash in (a|the) (box|package|envelope)|courier will (pick|come)|lingotes de oro|efectivo en (una )?(caja|sobre)/i, 4,
+   'Asks for gold or a cash pickup. That is always a scam.', 'Pide oro o que recojan efectivo. Eso siempre es estafa.'],
+  [/(microsoft|windows|apple) (account|id)[\s\S]{0,30}(disabled|hacked|blocked|locked)|ip address (problem|issue|hacked)|someone (is )?using your (email|account|computer)|your (computer|pc|device) (is|has been) (hacked|infected)/i, 2,
+   'Says you were hacked. That is a scare trick.', 'Dice que te hackearon. Es un truco para asustarte.'],
+  [/(don'?t|do not) (tell|hang up)|keep (this|it) (secret|confidential|between us)|no (le )?digas a nadie|no cuelgues/i, 3,
+   'Tells you to keep it secret or not hang up.', 'Te pide guardar el secreto o no colgar.'],
+  [/(placement|registration|processing|training|application) fee|cuota de (registro|colocación|inscripción)/i, 3,
+   'Charges a fee for a job. Real jobs pay you.', 'Cobra por un trabajo. Los trabajos reales te pagan a ti.'],
+  [/recover (your|my) (money|funds|account)|funds can be recovered|recovery (expert|agent|software|specialist)|recuperar (tu|su) dinero/i, 3,
+   'Money-recovery offer. Nobody can recover your money for a fee.', 'Ofrece recuperar tu dinero. Nadie lo recupera cobrando.']
+);
+
+
+/* ================= App ================= */
+var lang = 'en', voice = true, person = { name: '', phone: '' };
+function store(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+lang = load('dwLang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
+voice = load('dwVoice') !== '0';
+try { person = JSON.parse(load('dwPerson') || '{"name":"","phone":""}'); } catch(e){}
+if (load('dwBig') === '1') document.body.classList.add('big');
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function t(k){ return T[lang][k]; }
+function personName(){ return person.name || t('yourPerson'); }
+function telHref(){ return 'tel:' + person.phone.replace(/[^\d+]/g, ''); }
+function smsHref(){ return 'sms:' + person.phone.replace(/[^\d+]/g, '') + '?&body=' + encodeURIComponent(t('smsBody')); }
+
+function speak(text){
+  if (!voice || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'es' ? 'es-US' : 'en-US'; u.rate = 0.9; u.pitch = 1.1; speechSynthesis.speak(u); } catch(e){}
+}
+
+function go(view){
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
+  $('v-' + view).classList.add('on');
+  var navMap = { home:'home', check:'check', result:'check', worried:'home', help:'help', flags:'home', me:'me', code:'home', quest:'home', friend:'home' };
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go') === navMap[view]); });
+  if (view === 'worried') startWorried();
+  if (view === 'friend') startFriend();
+  if (view === 'quest') drawQuest();
+  if (view === 'code') drawCode();
+  window.scrollTo(0, 0);
+  try { speechSynthesis.cancel(); } catch(e){}
+}
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); go(g.getAttribute('data-go')); }
+});
+
+function personButtons(){
+  var has = !!person.phone;
+  var call = T[lang].callPerson.replace('{n}', personName()), text = T[lang].textPerson.replace('{n}', personName());
+  [['homePerson', call], ['rCall', call], ['helpCall', call]].forEach(function(p){
+    var el = $(p[0]); el.style.display = has ? '' : 'none'; if (!has) return;
+    el.href = telHref();
+    if (p[0] === 'homePerson'){ $('homePersonText').textContent = call; $('homePersonNum').textContent = person.phone; }
+    else el.textContent = p[1] + ' (' + person.phone + ')';
+  });
+  var tx = $('rText2'); tx.style.display = has ? '' : 'none'; if (has){ tx.href = smsHref(); tx.textContent = text; }
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(function(el){ var v = T[lang][el.getAttribute('data-t')]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('[data-ph]').forEach(function(el){ el.placeholder = T[lang][el.getAttribute('data-ph')]; });
+  $('homeSay').textContent = t('hello');
+  $('langBtn').textContent = t('lang');
+  $('voiceBtn').textContent = voice ? t('voiceOn') : t('voiceOff');
+  $('voiceBtn').classList.toggle('on', voice); $('voiceBtn').setAttribute('aria-pressed', voice);
+  $('bigBtn').classList.toggle('on', document.body.classList.contains('big'));
+  $('optVoice').checked = voice; $('optBig').checked = document.body.classList.contains('big');
+  $('pName').value = person.name; $('pPhone').value = person.phone;
+  $('helpSteps').innerHTML = HELP[lang].map(function(s){ return '<details><summary>' + s[0] + '</summary><p>' + s[1] + '</p></details>'; }).join('');
+  $('flags').innerHTML = FLAGS[lang].map(function(f){ return '<div class="flag"><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</div>'; }).join('');
+  $('promise').innerHTML = PROMISE[lang].map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+  personButtons();
+  if (typeof drawCounter === 'function') { drawCounter(); drawCode(); drawQuest(); }
+}
+
+/* ---- Check a message ---- */
+var lastSpoken = '';
+function showResult(text){
+  var r = analyze(text);
+  var lv = r.level, light = $('light');
+  light.className = 'light ' + (lv === 'high' ? 'red' : lv === 'med' ? 'yellow' : 'green-bg');
+  $('mouth').setAttribute('href', lv === 'high' ? '#frown' : lv === 'med' ? '#flat' : '#smile');
+  var title = lv === 'high' ? t('redT') : lv === 'med' ? t('yelT') : t('grnT');
+  var body = lv === 'high' ? t('redP') : lv === 'med' ? t('yelP') : t('grnP');
+  $('rTitle').textContent = title; $('rText').textContent = body;
+  $('rList').innerHTML = r.reasons.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  $('rWhy').style.display = r.reasons.length ? '' : 'none'; $('rWhy').open = false;
+  $('rVt').innerHTML = r.links.length ? '<a class="btn alt" target="_blank" rel="noopener" href="https://www.virustotal.com/gui/home/url">' + t('vt') + '</a>' : '';
+  personButtons();
+  go('result');
+  if (lv !== 'low') bumpCount();
+  lastSpoken = title + ' ' + body; speak(lastSpoken);
+}
+$('checkBtn').onclick = function(){
+  var text = $('msg').value.trim();
+  if (!text){ $('status').textContent = t('empty'); speak(t('empty')); return; }
+  showResult(text);
+};
+$('hearBtn').onclick = function(){ var v = voice; voice = true; speak(lastSpoken); voice = v; };
+
+/* ---- Screenshot: read text on the phone (no upload) ---- */
+var tessLoading = null;
+function loadTess(){
+  if (window.Tesseract) return Promise.resolve();
+  if (!tessLoading) tessLoading = new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'vendor/tesseract.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  return tessLoading;
+}
+$('shot').onchange = function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  $('status').textContent = t('reading');
+  loadTess().then(function(){
+    return Tesseract.createWorker(lang === 'es' ? ['spa', 'eng'] : 'eng', 1, {
+      workerPath: 'vendor/worker.min.js', corePath: 'vendor/core', langPath: 'vendor/lang', workerBlobURL: false, gzip: true });
+  }).then(function(worker){
+    return worker.recognize(f).then(function(out){ worker.terminate(); return out.data.text || ''; });
+  }).then(function(text){
+    text = text.replace(/[ \t]+/g, ' ').trim();
+    if (text.length < 4){ $('status').textContent = t('readFail'); speak(t('readFail')); return; }
+    $('msg').value = text; $('status').textContent = t('readDone');
+    showResult(text);
+  }).catch(function(){ $('status').textContent = t('readFail'); speak(t('readFail')); });
+  this.value = '';
+};
+
+/* ---- I'm worried right now ---- */
+var wi = 0;
+function startWorried(){ wi = 0; drawQ(); }
+function drawQ(){
+  var qs = T[lang].qs, dots = qs.map(function(_, k){ return '<i class="' + (k <= wi ? 'on' : '') + '"></i>'; }).join('');
+  $('wBox').innerHTML = '<div class="q"><div class="dots">' + dots + '</div><p class="muted">' + (wi === 0 ? esc(t('wIntro')) + '<br>' : '') +
+    esc(t('qOf').replace('{i}', wi + 1).replace('{n}', qs.length)) + '</p><h2>' + esc(qs[wi]) + '</h2>' +
+    '<div class="yn"><button class="yes" id="wYes">' + t('yes') + '</button><button class="no" id="wNo">' + t('no') + '</button></div></div>';
+  $('wYes').onclick = wRed;
+  $('wNo').onclick = function(){ wi++; if (wi < qs.length) drawQ(); else wYellow(); };
+  speak((wi === 0 ? t('wIntro') + ' ' : '') + qs[wi]);
+}
+function wRed(){
+  bumpCount();
+  var has = !!person.phone;
+  $('wBox').innerHTML = '<div class="light red"><svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#frown"/></svg>' +
+    '<h2>' + esc(t('wRedT')) + '</h2><p>' + esc(t('wRedP')) + '</p></div>' +
+    '<ol class="steps">' + T[lang].wSteps.map(function(s, k){ return '<li><span class="n">' + (k + 1) + '</span><span>' + esc(s) + '</span></li>'; }).join('') + '</ol>' +
+    (has ? '<a class="btn green" href="' + esc(telHref()) + '">' + esc(T[lang].callPerson.replace('{n}', personName())) + ' (' + esc(person.phone) + ')</a>' : '') +
+    '<div class="tip">' + esc(t('wSay')) + '</div>' +
+    '<button class="btn red" data-go="help">' + esc(t('wPaid')) + '</button>' +
+    '<button class="btn ghost" data-go="home">' + esc(t('wHome')) + '</button>';
+  speak(t('wRedT') + ' ' + t('wRedP') + ' ' + T[lang].wSteps.join(' '));
+}
+function wYellow(){
+  $('wBox').innerHTML = '<div class="light yellow"><svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#flat"/></svg>' +
+    '<h2>' + esc(t('wYelT')) + '</h2><p>' + esc(t('wYelP')) + '</p></div>' +
+    (person.phone ? '<a class="btn green" href="' + esc(telHref()) + '">' + esc(T[lang].callPerson.replace('{n}', personName())) + '</a>' : '') +
+    '<button class="btn ghost" data-go="home">' + esc(t('wHome')) + '</button>';
+  speak(t('wYelT') + ' ' + t('wYelP'));
+}
+
+
+/* ---- Scam counter (stays on this phone) ---- */
+function bumpCount(){ var n = parseInt(load('dwCount') || '0', 10) + 1; store('dwCount', String(n)); drawCounter(); }
+function drawCounter(){ var n = parseInt(load('dwCount') || '0', 10); $('counter').textContent = n ? t('counter').replace('{n}', n) : ''; }
+
+/* ---- Family code word ---- */
+var WORDS = { en: [['Purple','Golden','Sleepy','Brave','Fuzzy','Jolly','Rocket','Cosmic','Lucky','Sunny','Starry','Mellow'],['Waffle','Pickle','Taco','Comet','Goji','Pancake','Turtle','Banjo','Meteor','Biscuit','Cactus','Noodle']],
+              es: [['Morado','Dorado','Valiente','Feliz','Cósmico','Suave','Veloz','Brillante','Tranquilo','Mágico'],['Mango','Cometa','Tamal','Goji','Panqué','Tortuga','Cactus','Fideo','Meteoro','Elote']] };
+function codeWord(){ return load('dwCode') || ''; }
+function drawCode(){
+  var w = codeWord();
+  $('codeShow').textContent = w || t('codeNone');
+  var sh = $('codeShare'); sh.style.display = w ? '' : 'none';
+  if (w) sh.href = 'sms:?&body=' + encodeURIComponent(t('codeSms').replace('{w}', w));
+  $('codeSteps').innerHTML = T[lang].codeUse.map(function(x, k){ return '<li><span class="n">' + (k + 1) + '</span><span>' + esc(x) + '</span></li>'; }).join('');
+}
+$('codeMake').onclick = function(){
+  var L2 = WORDS[lang], w = L2[0][Math.floor(Math.random() * L2[0].length)] + ' ' + L2[1][Math.floor(Math.random() * L2[1].length)];
+  $('codeOwn').value = w;
+};
+$('codeSave').onclick = function(){ var w = $('codeOwn').value.trim().slice(0, 40); if (!w) return; store('dwCode', w); $('codeOwn').value = ''; drawCode(); drawQuest(); speak(t('codeYoursT') + ': ' + w); };
+
+/* ---- Safety Quest ---- */
+function questDone(){ try { return JSON.parse(load('dwQuest') || '{}'); } catch(e){ return {}; } }
+function isDone(q, k, d){
+  if (q[3] === 'person') return !!person.phone;
+  if (q[3] === 'code') return !!codeWord();
+  if (q[3] === 'game') return !!d[k] || parseInt(load('dwBest') || '0', 10) >= 8;
+  return !!d[k];
+}
+function drawQuest(){
+  var qs = T[lang].quests, d = questDone(), n = 0;
+  var html = qs.map(function(q, k){
+    var done = isDone(q, k, d); if (done) n++;
+    var manual = !q[3] || q[3] === 'game';
+    return '<div class="quest' + (done ? ' done' : '') + '"><h3>' + (done ? '&#10003; ' : '') + esc(q[0]) + '</h3><div class="muted">' + esc(q[1]) + '</div>' +
+      '<details><summary>' + esc(t('how')) + '</summary><p>' + esc(q[2]) + '</p></details>' +
+      (done ? '<div class="st">' + esc(t('doneL')) + '</div>' : '') +
+      (manual ? '<button class="btn ' + (done ? 'ghost' : 'green') + '" data-q="' + k + '">' + esc(done ? t('undo') : t('did')) + '</button>' :
+        '<button class="btn alt" data-go="' + (q[3] === 'person' ? 'me' : 'code') + '">' + esc(t('how')) + '</button>') + '</div>';
+  }).join('');
+  $('questList').innerHTML = html;
+  var tier = n >= qs.length ? 3 : n >= 7 ? 2 : n >= 4 ? 1 : 0;
+  $('questSay').textContent = t('questSay').replace('{d}', n).replace('{n}', qs.length) + ' ' + t('rankIs').replace('{r}', T[lang].ranks[tier]);
+  $('questDots').innerHTML = qs.map(function(q, k){ return '<i class="' + (isDone(q, k, d) ? 'on' : '') + '"></i>'; }).join('');
+  document.querySelectorAll('[data-q]').forEach(function(b){
+    b.onclick = function(){ var dd = questDone(), k = b.getAttribute('data-q'); dd[k] = !dd[k]; store('dwQuest', JSON.stringify(dd)); drawQuest(); };
+  });
+}
+
+/* ---- Is my online friend real? ---- */
+var fi = 0, fScore = 0;
+function startFriend(){ fi = 0; fScore = 0; drawF(); }
+function drawF(){
+  var qs = T[lang].fqs, dots = qs.map(function(_, k){ return '<i class="' + (k <= fi ? 'on' : '') + '"></i>'; }).join('');
+  $('fBox').innerHTML = '<div class="q"><div class="dots">' + dots + '</div><p class="muted">' + (fi === 0 ? esc(t('fIntro')) + '<br>' : '') +
+    esc(t('qOf').replace('{i}', fi + 1).replace('{n}', qs.length)) + '</p><h2>' + esc(qs[fi]) + '</h2>' +
+    '<div class="yn"><button class="yes" id="fYes">' + t('yes') + '</button><button class="no" id="fNo">' + t('no') + '</button></div></div>';
+  var heavy = [0,0,1,2,4,2,1,1];
+  $('fYes').onclick = function(){ fScore += (heavy[fi] || 1); next(); };
+  $('fNo').onclick = next;
+  function next(){ fi++; if (fi < qs.length) drawF(); else fResult(); }
+  speak((fi === 0 ? t('fIntro') + ' ' : '') + qs[fi]);
+}
+function fResult(){
+  var lv = fScore >= 5 ? 'red' : fScore >= 2 ? 'yellow' : 'green-bg';
+  var title = lv === 'red' ? t('fRedT') : lv === 'yellow' ? t('fYelT') : t('fGrnT');
+  var body = lv === 'red' ? t('fRedP') : lv === 'yellow' ? t('fYelP') : t('fGrnP');
+  if (lv === 'red') bumpCount();
+  $('fBox').innerHTML = '<div class="light ' + lv + '"><svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="' + (lv === 'red' ? '#frown' : lv === 'yellow' ? '#flat' : '#smile') + '"/></svg>' +
+    '<h2>' + esc(title) + '</h2><p>' + esc(body) + '</p></div>' +
+    (person.phone ? '<a class="btn green" href="' + esc(telHref()) + '">' + esc(T[lang].callPerson.replace('{n}', personName())) + '</a>' : '') +
+    '<div class="card"><h3>' + esc(t('fCheck')) + '</h3><p>' + esc(t('fCheckP')) + '</p>' +
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://images.google.com/">Google Images</a>' +
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://tineye.com/">TinEye</a></div>' +
+    '<button class="btn ghost" id="fAgain">' + esc(t('again2')) + '</button>';
+  $('fAgain').onclick = startFriend;
+  speak(title + ' ' + body);
+}
+/* ---- My Person + settings ---- */
+$('saveBtn').onclick = function(){
+  person = { name: $('pName').value.trim().slice(0, 40), phone: $('pPhone').value.trim().slice(0, 25) };
+  store('dwPerson', JSON.stringify(person)); render(); $('saved').textContent = t('savedOk');
+};
+$('optVoice').onchange = function(){ voice = this.checked; store('dwVoice', voice ? '1' : '0'); render(); };
+$('optBig').onchange = function(){ document.body.classList.toggle('big', this.checked); store('dwBig', this.checked ? '1' : '0'); render(); };
+$('voiceBtn').onclick = function(){ voice = !voice; store('dwVoice', voice ? '1' : '0'); if (!voice) { try { speechSynthesis.cancel(); } catch(e){} } render(); };
+$('bigBtn').onclick = function(){ document.body.classList.toggle('big'); store('dwBig', document.body.classList.contains('big') ? '1' : '0'); render(); };
+$('langBtn').onclick = function(){ lang = lang === 'en' ? 'es' : 'en'; store('dwLang', lang); render(); if ($('v-worried').classList.contains('on')) startWorried(); if ($('v-friend').classList.contains('on')) startFriend(); };
+
+/* ---- Android share-to-app ---- */
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var shared = [q.get('title'), q.get('text'), q.get('url')].filter(Boolean).join('\n');
+    if (shared){ $('msg').value = shared; history.replaceState(null, '', location.pathname); setTimeout(function(){ showResult(shared); }, 50); }
+  } catch(e){}
+})();
+
+render();
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){} }
+}
+</script>
+</body></html>

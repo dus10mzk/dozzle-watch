@@ -1,0 +1,30 @@
+# Changelog
+
+## 0.6.0 (prototype)
+- **Dozzle Guard** (Windows tray): alarm when AnyDesk, TeamViewer, UltraViewer, Quick Assist and other remote-control apps start; Ctrl+Alt+D "Get me out" closes browsers stuck on fake virus pages; monthly checkup reminder; monthly report for My Person (numbers only)
+- **Browser add-on** (Chrome/Edge): fake virus/support page warning, look-alike site warning, remote-control downloads paused with cancel-and-delete, "Get me out" button and Alt+Shift+X
+- Phone app: **Family code word**, **Safety Quest** (10 quests, ranks), **Is my online friend real?**, private scams-spotted counter
+
+## 0.5.0 (prototype)
+- Phone app rebuilt for people new to tech: two big buttons, traffic-light answers read out loud, plain words
+- Check a screenshot: text is read right on the phone (Tesseract.js, bundled), nothing uploaded
+- "I'm worried right now": yes/no questions while a scammer is on the line, with a hang-up plan
+- My Person helper mode: Call / Text My Person buttons everywhere
+- New checker rules from real scam call-center patterns (fake refunds, gold/cash pickup, Telegram moves, job fees, recovery scams)
+- Printable fridge card and bank-teller wallet card (English and Spanish)
+
+## 0.4.0 (prototype)
+- Phone app (installable web app) with English and Spanish, scam checker, "I got scammed" guide, red flags, read-aloud, bigger text, and Android share-to-app
+- Scam Sniffer game with Spanish
+- Spanish Red Flags flyer
+- Open-source license, privacy promise, security policy, release and web-app workflows
+
+## 0.3.0
+- Windows report: scam-recovery guide, data-leak check, bigger text, read-aloud, print/PDF, Dozzle's Promise
+- Scam Sniffer game, printable Red Flags flyer
+
+## 0.2.0
+- Disk space check and opt-in Dozzle Cleanup
+
+## 0.1.0
+- First read-only Windows checkup with built-in scam checker
