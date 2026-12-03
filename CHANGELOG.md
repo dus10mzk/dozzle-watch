@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- **My Dozzle log** (private, on this device only): a list of every warning, where you mark each one **Real scam** or **False alarm**, so Dozzle learns what is normal for you. English and Spanish, with read-aloud.
+  - Browser add-on: open it from the toolbar button. "False alarm" puts the site on your *Sites I trust* list (no more warnings there). "Real scam" puts it on your *Sites I marked as scams* list (warned right away next time). Keeps only the site name and time. Save a copy or clear it any time.
+  - Dozzle Guard: right-click the icon, choose **My Dozzle log**. Marking a remote-control app alarm as a false alarm asks before trusting that app, with a scam warning. "Stop trusting all apps" turns every alarm back on.
+  - The monthly report to My Person now includes how many alarms you marked as real scams and false alarms (numbers only).
+
 ## 0.6.0 (prototype)
 - **Dozzle Guard** (Windows tray): alarm when AnyDesk, TeamViewer, UltraViewer, Quick Assist and other remote-control apps start; Ctrl+Alt+D "Get me out" closes browsers stuck on fake virus pages; monthly checkup reminder; monthly report for My Person (numbers only)
 - **Browser add-on** (Chrome/Edge): fake virus/support page warning, look-alike site warning, remote-control downloads paused with cancel-and-delete, "Get me out" button and Alt+Shift+X
