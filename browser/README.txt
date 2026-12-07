@@ -7,6 +7,10 @@ What it does (all on your computer, nothing is sent anywhere):
 - Remote-control downloads (AnyDesk, TeamViewer, UltraViewer...): paused, with
   "Did someone ask you to download this?" and a cancel-and-delete button
 - Toolbar button and Alt+Shift+X shortcut: "Get me out of this page"
+- My Dozzle log (toolbar button > My Dozzle log): every warning in one list.
+  Mark each one "Real scam" or "False alarm". False alarm = Dozzle stops
+  warning on that site. Real scam = Dozzle warns right away next time.
+  Only the site name and time are kept. Clear it or save a copy any time.
 
 INSTALL FOR TESTING
 Chrome: open chrome://extensions, turn on Developer mode (top right),

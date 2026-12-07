@@ -5,6 +5,7 @@
 - **The scam checker** (in the report and the phone app) runs entirely on your device. What you paste is never sent anywhere.
 - **Cleanup** deletes only the junk categories you choose, after showing you the list. It never touches Documents, Downloads, Desktop, Pictures or Videos.
 - **Links out:** some buttons open other websites (Have I Been Pwned, VirusTotal, FTC, IC3, AARP). Those sites have their own privacy policies. Dozzle Watch never sends them your information. You decide what to type there.
+- **My Dozzle log** (Dozzle Guard and the browser add-on) keeps a list of warnings on your own computer: the time, what kind of warning, the site name or app name, and your "Real scam / False alarm" answer. No page text, no full web addresses, no files. It is never sent anywhere. You can clear it any time, and "Save a copy" makes a file only when you press it.
 - **The phone app** saves only your language and text-size choice on your own device.
 - We will **never** ask for passwords, codes, crypto, payment or personal details.
 

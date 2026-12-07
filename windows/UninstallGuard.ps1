@@ -10,7 +10,7 @@ Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 Write-Host ""
 Write-Host "  Dozzle Guard is off and will not start with Windows." -ForegroundColor Green
-$ans = Read-Host "  Also delete your Dozzle settings (My Person, counts)? Type YES to delete"
+$ans = Read-Host "  Also delete your Dozzle settings (My Person, counts, your Dozzle log)? Type YES to delete"
 if ($ans -ceq 'YES') {
     Remove-Item -LiteralPath (Join-Path $env:APPDATA 'DozzleWatch') -Recurse -Force
     Write-Host "  Settings deleted."

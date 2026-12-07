@@ -9,11 +9,13 @@
     fakeT: 'Esta página es FALSA.', fakeP: 'Dice que tu computadora tiene virus y que llames a un número. Microsoft y Apple nunca hacen eso. No llames.',
     lookT: 'Este NO es el sitio real de {b}.', lookP: 'La dirección se parece, pero no es. No escribas tu contraseña ni tu tarjeta aquí.',
     supT: 'Cuidado: puede que este no sea el soporte real de {b}.', supP: 'Los estafadores compran anuncios con números de "soporte" falsos. Usa el número del sitio oficial, la app o tu tarjeta.',
+    blockT: 'Marcaste este sitio como estafa.', blockP: 'Le dijiste a Dozzle que este sitio intentó engañarte antes. No escribas nada aquí.',
     out: 'Sácame de aquí', stay: 'Entiendo, quedarme', brand: '2MRW VRSE · Dozzle Watch'
   } : {
     fakeT: 'This page is FAKE.', fakeP: 'It says your computer has a virus and to call a number. Microsoft and Apple never do that. Don\'t call.',
     lookT: 'This is NOT the real {b} website.', lookP: 'The address looks close, but it isn\'t theirs. Don\'t type your password or card here.',
     supT: 'Careful: this may not be the real {b} support.', supP: 'Scammers buy ads with fake "support" numbers. Use the number on the official website, app or your card.',
+    blockT: 'You marked this site as a scam.', blockP: 'You told Dozzle this site tried to trick you before. Don\'t type anything here.',
     out: 'Get me out', stay: 'I understand, stay', brand: '2MRW VRSE · Dozzle Watch'
   };
 
@@ -34,7 +36,7 @@
   for (var b in BRANDS) { if (BRANDS[b].some(isHost)) legitAny = true; }
   if (legitAny) return;   // the real sites themselves are left alone
 
-  function show(level, title, body) {
+  function show(level, title, body, kind) {
     if (document.getElementById('dozzle-watch-alert')) return;
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
     var wrap = document.createElement('div');
@@ -72,39 +74,50 @@
     go.addEventListener('click', function () { chrome.runtime.sendMessage({ type: 'getMeOut' }); });
     stay.addEventListener('click', function () { wrap.remove(); });
     go.focus();
-    chrome.runtime.sendMessage({ type: 'flagged', level: level });
+    chrome.runtime.sendMessage({ type: 'flagged', level: level, kind: kind, host: host });
   }
 
-  // 1. Look-alike addresses (paypal-secure-login.com, xn-- tricks)
-  var tokens = host.split(/[.-]/);
-  if (host.indexOf('xn--') >= 0) {
-    show('red', W.lookT.replace('{b}', es ? 'esta empresa' : 'this company'), W.lookP); return;
-  }
-  var risky = /login|log-in|signin|sign-in|secure|verify|verification|account|update|billing|refund|wallet|recover|support|unlock|confirm|redeliver|tracking|claim|reward/i.test(host) ||
-    /\.(top|xyz|zip|mov|click|icu|buzz|rest|cam|sbs|cfd|live|info|online|site|support|vip|lol|monster|quest|cyou|bond|win|loan)$/i.test(host);
-  for (var brand in BRANDS) {
-    if (tokens.indexOf(brand) >= 0 && risky) { show('red', W.lookT.replace('{b}', brand.toUpperCase()), W.lookP); return; }
-  }
+  // What you taught Dozzle in "My Dozzle log": sites you said are safe are left alone,
+  // sites you said are scams get a warning right away. Both lists stay on this computer.
+  function onList(list) { return (list || []).indexOf(host) >= 0; }
+  chrome.storage.local.get({ allowSites: [], blockSites: [] }, function (taught) {
+    if (onList(taught.allowSites)) return;
+    if (onList(taught.blockSites)) { show('red', W.blockT, W.blockP, 'blocked'); return; }
+    check();
+  });
 
-  // 2. Fake virus / tech-support pages
-  function scan() {
-    var text = ((document.title || '') + ' ' + (document.body ? document.body.innerText : '')).slice(0, 30000);
-    var phone = /(\+?1[\s.-]?)?\(?\b(8(00|33|44|55|66|77|88))\)?[\s.-]?\d{3}[\s.-]?\d{4}\b|\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/.test(text);
-    var scare = 0;
-    [/virus|trojan|spyware|malware|zeus/i, /infected|compromised|hacked/i, /do not (shut ?down|restart|close|turn off)|don'?t (shut ?down|restart|close)/i,
-     /(call|contact) (microsoft|apple|windows|support|technician|help ?desk)|windows (defender )?(security|support)|microsoft support/i,
-     /(computer|pc|device|system|access) (has been |is )?(locked|blocked|suspended)/i, /error (code|#)\s*[a-z0-9#-]+/i, /firewall|security alert|critical alert/i,
-     /no ?tocar|virus|infectad|llame? (a|al) (soporte|microsoft)/i].forEach(function (re) { if (re.test(text)) scare++; });
-    if (phone && scare >= 3) { show('red', W.fakeT, W.fakeP); return true; }
-    // fake brand support pages ("Canon printer support - call 1-8xx")
-    var supportBrand = null;
-    if (phone && /support|help ?line|customer service|technical|driver|setup|activate|activation|soporte/i.test(text)) {
-      for (var b2 in BRANDS) {
-        if (new RegExp('\\b' + b2 + '\\b', 'i').test(text) && /support|setup|driver|activation|soporte/i.test(document.title + ' ' + text.slice(0, 2000))) { supportBrand = b2; break; }
-      }
-      if (supportBrand && /(call|dial|llame|llama)/i.test(text)) { show('yellow', W.supT.replace('{b}', supportBrand.toUpperCase()), W.supP); return true; }
+  function check() {
+    // 1. Look-alike addresses (paypal-secure-login.com, xn-- tricks)
+    var tokens = host.split(/[.-]/);
+    if (host.indexOf('xn--') >= 0) {
+      show('red', W.lookT.replace('{b}', es ? 'esta empresa' : 'this company'), W.lookP, 'lookalike'); return;
     }
-    return false;
+    var risky = /login|log-in|signin|sign-in|secure|verify|verification|account|update|billing|refund|wallet|recover|support|unlock|confirm|redeliver|tracking|claim|reward/i.test(host) ||
+      /\.(top|xyz|zip|mov|click|icu|buzz|rest|cam|sbs|cfd|live|info|online|site|support|vip|lol|monster|quest|cyou|bond|win|loan)$/i.test(host);
+    for (var brand in BRANDS) {
+      if (tokens.indexOf(brand) >= 0 && risky) { show('red', W.lookT.replace('{b}', brand.toUpperCase()), W.lookP, 'lookalike'); return; }
+    }
+
+    // 2. Fake virus / tech-support pages
+    function scan() {
+      var text = ((document.title || '') + ' ' + (document.body ? document.body.innerText : '')).slice(0, 30000);
+      var phone = /(\+?1[\s.-]?)?\(?\b(8(00|33|44|55|66|77|88))\)?[\s.-]?\d{3}[\s.-]?\d{4}\b|\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/.test(text);
+      var scare = 0;
+      [/virus|trojan|spyware|malware|zeus/i, /infected|compromised|hacked/i, /do not (shut ?down|restart|close|turn off)|don'?t (shut ?down|restart|close)/i,
+       /(call|contact) (microsoft|apple|windows|support|technician|help ?desk)|windows (defender )?(security|support)|microsoft support/i,
+       /(computer|pc|device|system|access) (has been |is )?(locked|blocked|suspended)/i, /error (code|#)\s*[a-z0-9#-]+/i, /firewall|security alert|critical alert/i,
+       /no ?tocar|virus|infectad|llame? (a|al) (soporte|microsoft)/i].forEach(function (re) { if (re.test(text)) scare++; });
+      if (phone && scare >= 3) { show('red', W.fakeT, W.fakeP, 'fake'); return true; }
+      // fake brand support pages ("Canon printer support - call 1-8xx")
+      var supportBrand = null;
+      if (phone && /support|help ?line|customer service|technical|driver|setup|activate|activation|soporte/i.test(text)) {
+        for (var b2 in BRANDS) {
+          if (new RegExp('\\b' + b2 + '\\b', 'i').test(text) && /support|setup|driver|activation|soporte/i.test(document.title + ' ' + text.slice(0, 2000))) { supportBrand = b2; break; }
+        }
+        if (supportBrand && /(call|dial|llame|llama)/i.test(text)) { show('yellow', W.supT.replace('{b}', supportBrand.toUpperCase()), W.supP, 'support'); return true; }
+      }
+      return false;
+    }
+    if (!scan()) { setTimeout(scan, 2500); }
   }
-  if (!scan()) { setTimeout(scan, 2500); }
 })();
