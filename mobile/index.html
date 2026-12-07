@@ -111,6 +111,81 @@ nav button.on{color:var(--p)}
 .quest button{margin-top:8px}
 a{color:#1a5fd0}
 @media (prefers-reduced-motion:no-preference){.light .dz{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}}
+
+/* ---- Sleeker look (0.7): calmer weights, softer cards, a slim header, home links as a clean list ---- */
+:root{--card:0 1px 2px rgba(20,30,60,.06),0 6px 18px rgba(20,30,60,.06);--soft:#f3f6fb;--line:#e3e8f0}
+body{-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+h1,h2,h3,b,strong{font-weight:700}
+header{padding:calc(10px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:6}
+header .top{flex-wrap:nowrap;max-width:600px;margin:0 auto}
+header .title{flex:1}
+.brand{font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.85}
+h1{font-size:22px;line-height:1.15;font-weight:700;white-space:nowrap}
+.tools{display:flex;gap:6px;flex:none}
+.chip{font-size:15px;font-weight:700;min-height:44px;min-width:44px;padding:0 12px;border-width:1.5px;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.14)}
+.chip.icon{padding:0;width:44px}
+.chip svg{width:24px;height:24px;display:block;margin:auto}
+.chip .mute{display:none}.chip.off .mute{display:inline}.chip.off .wave{display:none}
+.trail{height:4px;margin:10px -16px 0}
+.offbar{margin:10px -16px 0;font-size:15px}
+main{padding:18px 16px}
+.hero{gap:12px;margin-bottom:18px;align-items:center}
+.hero .dz{width:68px;height:68px}
+.say{border-radius:20px;padding:12px 16px;box-shadow:var(--card)}
+.say:before{bottom:auto;top:50%;margin-top:-9px}
+.big-btn{border-radius:24px;padding:16px 18px;margin-bottom:12px;font-weight:700;font-size:1.1em;line-height:1.25;min-height:92px;box-shadow:0 2px 4px rgba(20,30,60,.08),0 8px 20px rgba(20,30,60,.10);gap:16px}
+.big-btn svg{width:34px;height:34px;padding:13px;box-sizing:content-box;background:rgba(255,255,255,.18);border-radius:50%}
+.big-btn small{font-weight:500;font-size:.72em;opacity:.92;margin-top:3px}
+.big-btn > span:last-child{flex:1}
+.big-btn:after{content:"";flex:none;width:10px;height:10px;border-right:3px solid rgba(255,255,255,.8);border-top:3px solid rgba(255,255,255,.8);transform:rotate(45deg);margin-right:6px}
+.b-check{background:linear-gradient(135deg,#8a5be0,#6d43c4)}.b-worry{background:linear-gradient(135deg,#ef4b60,#d42f46)}
+.b-person{background:linear-gradient(135deg,#25ad66,#1a8a4f)}.b-sky{background:linear-gradient(135deg,#55a2e3,#3a84c9)}
+.list-t{font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6b7484;margin:22px 4px 8px}
+.links{display:block;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--card)}
+.link-btn{display:flex;align-items:center;gap:14px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;padding:12px 16px;min-height:66px;font:inherit;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.link-btn:last-child{border-bottom:0}
+.link-btn > span{flex:1}
+.link-btn:after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid #a3acba;border-top:2.5px solid #a3acba;transform:rotate(45deg);margin-right:4px}
+.link-btn:active,.big-btn:active,.btn:active{transform:scale(.985)}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;line-height:1}
+.btn{border-radius:18px;font-weight:700;min-height:58px;padding:15px 16px}
+.btn.alt{background:#3f8bd4}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(20,30,60,.05)}
+textarea,input[type=text],input[type=tel]{border:2px solid var(--line);border-radius:18px}
+textarea:focus,input:focus{border-color:var(--p)}
+.card,.rep,.entry,details,.q,.steps li,.flag,.quest,.site-row{border-radius:20px;box-shadow:var(--card)}
+.card,.rep{padding:18px}
+.card h3,.rep h3{font-weight:700}
+.tip{border-radius:16px}
+.light{border-radius:28px;padding:24px 20px;box-shadow:0 8px 24px rgba(20,30,60,.12)}
+.light .dz{width:96px;height:96px}
+.light h2{font-weight:700;font-size:1.4em}
+.why-list{padding-left:20px}
+.warn-note{border-width:0;border-left:6px solid var(--r);background:#fff5f6;border-radius:16px;font-weight:600}
+.entry{border-left-width:6px}
+.flag{border-left-width:6px}
+.sizes button{border-width:2px;border-radius:18px;font-weight:700}
+summary{font-weight:700}
+.num,.steps .n{font-weight:800}
+.yn button{font-weight:800;border-radius:20px}
+nav{border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 18px rgba(20,30,60,.05)}
+nav button{font-weight:600;font-size:13px;min-height:66px;padding-top:6px}
+nav svg{width:26px;height:26px;padding:4px 14px;box-sizing:content-box;border-radius:999px;margin-bottom:3px}
+nav button.on svg{background:#efe7fb}
+nav button.on{font-weight:700}
+.muted{color:#626b7a}
+.two{display:block}
+#logSum{font-weight:600}
+.entry .what,.entry .ans{font-weight:700}
+.btn.read{display:inline-flex;width:auto;align-items:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:999px;background:#fff;color:#2f6fb0;border:1.5px solid #bcd6f0;margin:0 0 6px}
+details.rep{padding:0;overflow:hidden}
+details.rep summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;min-height:64px;font-size:1em}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary span{flex:1}
+details.rep summary:after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid #a3acba;border-bottom:2.5px solid #a3acba;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+details.rep[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+details.rep .body{padding:0 18px 18px}
+@media (max-width:370px){h1{font-size:19px}.chip{padding:0 9px}.tools{gap:4px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -132,12 +207,12 @@ a{color:#1a5fd0}
 </svg>
 
 <header>
-  <div class="row">
-    <div><div class="brand">2MRW VRSE</div><h1>Dozzle Watch</h1></div>
-    <div class="row">
-      <button class="chip" id="voiceBtn" aria-pressed="true"></button>
+  <div class="row top">
+    <div class="title"><div class="brand">2MRW VRSE</div><h1>Dozzle Watch</h1></div>
+    <div class="tools">
+      <button class="chip icon" id="voiceBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor"/><path class="wave" d="M16 9 Q18 12 16 15 M18.5 6.5 Q22 12 18.5 17.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="mute" d="M16 9 L22 15 M22 9 L16 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <button class="chip" id="langBtn"></button>
-      <button class="chip" id="bigBtn" aria-label="Bigger text">A+</button>
+      <button class="chip icon" id="bigBtn" aria-label="Bigger text">A+</button>
     </div>
   </div>
   <div class="offbar" id="offBar" role="status" hidden></div>
@@ -163,16 +238,20 @@ a{color:#1a5fd0}
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#fff"/><path d="M10 58 C12 42 22 36 32 36 C42 36 52 42 54 58 Z" fill="#fff"/></svg>
       <span><span id="homePersonText"></span><small id="homePersonNum"></small></span>
     </a>
+    <h2 class="list-t" data-t="moreT"></h2>
     <div class="links">
-      <button class="link-btn" data-go="help" data-t="linkScammed"></button>
-      <button class="link-btn" data-go="flags" data-t="linkFlags"></button>
-      <a class="link-btn" href="scam-sniffer.html" data-t="linkGame" style="text-decoration:none;display:flex;align-items:center;justify-content:center"></a>
-      <button class="link-btn" data-go="me" data-t="linkSetup"></button>
-      <button class="link-btn" data-go="code" data-t="linkCode"></button>
-      <button class="link-btn" data-go="quest" data-t="linkQuest"></button>
-      <button class="link-btn" data-go="log" data-t="linkLog"></button>
-      <button class="link-btn" data-go="report" data-t="linkReport"></button>
-      <button class="link-btn" data-go="friend" data-t="linkFriend" style="grid-column:1/-1"></button>
+      <button class="link-btn" data-go="help"><i class="ic" style="background:#fde3e7">&#128148;</i><span data-t="linkScammed"></span></button>
+      <button class="link-btn" data-go="report"><i class="ic" style="background:#fde3e7">&#128227;</i><span data-t="linkReport"></span></button>
+      <button class="link-btn" data-go="flags"><i class="ic" style="background:#fff1cf">&#128681;</i><span data-t="linkFlags"></span></button>
+      <button class="link-btn" data-go="log"><i class="ic" style="background:#e5effb">&#128203;</i><span data-t="linkLog"></span></button>
+      <button class="link-btn" data-go="friend"><i class="ic" style="background:#efe7fb">&#128172;</i><span data-t="linkFriend"></span></button>
+      <button class="link-btn" data-go="code"><i class="ic" style="background:#e3f5eb">&#128273;</i><span data-t="linkCode"></span></button>
+    </div>
+    <h2 class="list-t" data-t="learnMoreT"></h2>
+    <div class="links">
+      <a class="link-btn" href="scam-sniffer.html"><i class="ic" style="background:#fff1cf">&#127918;</i><span data-t="linkGame"></span></a>
+      <button class="link-btn" data-go="quest"><i class="ic" style="background:#e3f5eb">&#11088;</i><span data-t="linkQuest"></span></button>
+      <button class="link-btn" data-go="me"><i class="ic" style="background:#e5effb">&#128100;</i><span data-t="linkSetup"></span></button>
     </div>
     <button class="big-btn b-sky homeInstall" style="display:none;margin-top:14px">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="56" rx="6" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 16 V40 M22 31 L32 41 L42 31" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -235,7 +314,7 @@ a{color:#1a5fd0}
       <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#flat"/></svg>
       <div class="say" data-t="repSay"></div>
     </div>
-    <button class="btn alt" id="repRead" data-t="readMe" style="margin-top:0"></button>
+    <button class="btn read" id="repRead" data-t="readMe"></button>
     <div class="warn-note" data-t="repWarn"></div>
     <div id="repList"></div>
     <p class="muted" data-t="repNote"></p>
@@ -248,7 +327,7 @@ a{color:#1a5fd0}
       <div class="say" data-t="logIntro"></div>
     </div>
     <div class="warn-note" data-t="logWarn"></div>
-    <button class="btn alt" id="logRead" data-t="readMe"></button>
+    <button class="btn read" id="logRead" data-t="readMe"></button>
     <p class="status" id="logSum" style="color:var(--ink)"></p>
     <div id="logList"></div>
     <h2 class="sec" data-t="learnT"></h2>
@@ -534,6 +613,7 @@ es: {
 var T2 = {
 en: {
   linkLog: "My Dozzle log", linkReport: "Report a scam",
+  moreT: "More help", learnMoreT: "Practice and get ready",
   readMe: "&#128266; Read it to me",
   logSaved: "Dozzle saved this in My Dozzle log, on this phone only.",
   logIntro: "Here is everything Dozzle warned you about. Tell Dozzle if each one was a real scam or a false alarm. That is how it learns. This list stays on your phone.",
@@ -565,6 +645,7 @@ en: {
 },
 es: {
   linkLog: "Mi registro de Dozzle", linkReport: "Reportar una estafa",
+  moreT: "Más ayuda", learnMoreT: "Practica y prepárate",
   readMe: "&#128266; Léemelo",
   logSaved: "Dozzle guardó esto en Mi registro de Dozzle, solo en este teléfono.",
   logIntro: "Aquí está todo lo que Dozzle te avisó. Dile a Dozzle si cada uno fue una estafa de verdad o una falsa alarma. Así aprende. Esta lista se queda en tu teléfono.",
@@ -938,11 +1019,11 @@ $('logClear').onclick = function(){
 
 /* ---- Report it: only opens official websites or the phone app ---- */
 function drawReport(){
-  $('repList').innerHTML = REPORT[lang].map(function(r){
-    return '<div class="rep"><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' + r[2].map(function(b){
+  $('repList').innerHTML = REPORT[lang].map(function(r, i){
+    return '<details class="rep"' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(r[0]) + '</span></summary><div class="body"><p>' + esc(r[1]) + '</p>' + r[2].map(function(b){
       var web = /^https:/.test(b[1]);
       return '<a class="btn ' + (web ? 'alt' : 'green') + '" href="' + esc(b[1]) + '"' + (web ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(b[0]) + '</a>';
-    }).join('') + '</div>';
+    }).join('') + '</div></details>';
   }).join('');
 }
 $('repRead').onclick = function(){
@@ -1011,8 +1092,8 @@ function render(){
   document.querySelectorAll('[data-ph]').forEach(function(el){ el.placeholder = T[lang][el.getAttribute('data-ph')]; });
   $('homeSay').textContent = t('hello');
   $('langBtn').textContent = t('lang');
-  $('voiceBtn').textContent = voice ? t('voiceOn') : t('voiceOff');
-  $('voiceBtn').classList.toggle('on', voice); $('voiceBtn').setAttribute('aria-pressed', voice);
+  $('voiceBtn').setAttribute('aria-label', voice ? t('voiceOn') : t('voiceOff')); $('voiceBtn').title = voice ? t('voiceOn') : t('voiceOff');
+  $('voiceBtn').classList.toggle('on', voice); $('voiceBtn').classList.toggle('off', !voice); $('voiceBtn').setAttribute('aria-pressed', voice);
   $('bigBtn').classList.toggle('on', textSize > 0);
   $('bigBtn').setAttribute('aria-label', t('bigLbl').replace('{s}', t('size' + textSize)));
   document.querySelectorAll('[data-size]').forEach(function(b){ var on = +b.getAttribute('data-size') === textSize; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
