@@ -359,7 +359,9 @@ $miPerson.add_Click({ [System.Windows.Forms.MessageBox]::Show(('Call ' + (Person
 $miLog.add_Click({ Show-Log })
 $miReport.add_Click({ Send-Report })
 $miPause.add_Click({ $script:snoozeUntil = (Get-Date).AddHours(1); $tray.ShowBalloonTip(4000, 'Paused', 'Dozzle Guard alarms are paused for 1 hour.', 'Info') })
-$tray.add_DoubleClick({ Get-MeOut })
+# Clicking the icon opens the menu. (Double-click used to open "Get me out", which surprised people.)
+$showMenu = [System.Windows.Forms.NotifyIcon].GetMethod('ShowContextMenu', [System.Reflection.BindingFlags]'Instance,NonPublic')
+$tray.add_MouseUp({ param($s, $e) if ($e.Button -eq [System.Windows.Forms.MouseButtons]::Left -and $showMenu) { $showMenu.Invoke($tray, $null) } })
 
 # ---------- Ctrl+Alt+D hotkey ----------
 $hotkeySource = @'
@@ -390,6 +392,7 @@ try {
 
 # ---------- the watch loop ----------
 $busy = $false
+$meOutQuietUntil = Get-Date '2000-01-01'
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 2500
 $tick = 0
@@ -397,7 +400,11 @@ $timer.add_Tick({
     if ($script:busy) { return }
     $script:busy = $true
     try {
-        if ($hotkey -and $hotkey.Pressed) { $hotkey.Pressed = $false; Get-MeOut }
+        if ($hotkey -and $hotkey.Pressed) {
+            $hotkey.Pressed = $false
+            # ignore extra presses for 20 seconds after the window closes, so it never pops up again and again
+            if ((Get-Date) -gt $script:meOutQuietUntil) { Get-MeOut; $script:meOutQuietUntil = (Get-Date).AddSeconds(20) }
+        }
         $now = Get-Date
         foreach ($p in Get-Process) {
             if ($seen.ContainsKey($p.Id)) { continue }
