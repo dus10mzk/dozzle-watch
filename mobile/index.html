@@ -67,6 +67,7 @@ details li{margin:6px 0}
 .steps .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--r);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 .card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .card h3{margin:0 0 6px}
+.why-list{margin:6px 0 0;padding-left:22px}.why-list li{margin:8px 0;line-height:1.35}
 label{display:block;font-weight:800;margin:12px 0 6px}
 .check-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:700}
 .check-row input{width:30px;height:30px}
@@ -162,6 +163,7 @@ a{color:#1a5fd0}
     <input type="file" id="shot" accept="image/*" style="position:absolute;left:-9999px">
     <div class="status" id="status" aria-live="polite"></div>
     <div class="or" data-t="or"></div>
+    <button class="btn alt" id="pasteBtn" data-t="pasteBtn" style="display:none;margin:0 0 10px"></button>
     <textarea id="msg" data-ph="placeholder"></textarea>
     <div class="tip" data-t="micTip"></div>
     <button class="btn" id="checkBtn" data-t="check"></button>
@@ -173,11 +175,12 @@ a{color:#1a5fd0}
       <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use id="mouth" href="#flat"/></svg>
       <h2 id="rTitle"></h2><p id="rText"></p>
     </div>
+    <div class="card" id="rWhy"><h3 id="rWhyT"></h3><ul id="rList" class="why-list"></ul><div id="rVt"></div></div>
     <button class="btn alt" id="hearBtn" data-t="hear"></button>
     <a class="btn green" id="rCall" href="#" style="display:none"></a>
     <a class="btn ghost" id="rText2" href="#" style="display:none"></a>
-    <details id="rWhy"><summary data-t="why"></summary><ul id="rList"></ul><div id="rVt"></div></details>
     <button class="btn ghost" data-go="check" id="againBtn" data-t="again"></button>
+    <p class="muted" data-t="localNote" style="text-align:center"></p>
   </section>
 
   <!-- WORRIED -->
@@ -271,21 +274,26 @@ a{color:#1a5fd0}
 var T = {
 en: {
   hello: "Hi! I'm Dozzle. I help you spot scams. What do you need?",
-  homeCheck: "Check a message", homeCheckSub: "A text, email, link or picture",
+  homeCheck: "Check a message", homeCheckSub: "A text, email, link, phone number or picture",
   homeWorry: "I'm worried right now", homeWorrySub: "Someone is calling or on my computer",
   callPerson: "Call {n}", textPerson: "Text {n}", yourPerson: "My Person",
   linkScammed: "I think I got scammed", linkFlags: "Scam warning signs", linkGame: "Practice game", linkSetup: "Set up My Person",
-  checkSay: "Show me the message. A picture of it works too!",
+  checkSay: "Show me the message, link or phone number. A picture of it works too!",
   shotBtn: "Use a screenshot", shotSub: "Pick a picture of the message",
   reading: "Dozzle is reading your picture... (this stays on your phone)", readFail: "I couldn't read that picture. Try typing the message instead.",
   readDone: "Got it! Here's what I read. Tap the purple button to check it.",
-  or: "or type it here", placeholder: "Paste or type the message here.",
+  or: "or type it here", placeholder: "Paste or type the message, link or phone number here.",
+  pasteBtn: "Paste what I copied", pasteFail: "I couldn't paste. Press and hold inside the white box, then tap Paste.",
   micTip: "Tip: tap the microphone on your keyboard to talk instead of typing.",
   check: "Check it", empty: "Show me a message first. Use a screenshot or type it in.",
   redT: "STOP. This looks like a scam.", redP: "Don't tap the link. Don't call back. Don't pay. If it says it's a company, use their real app or the number on your card.",
   yelT: "Be careful. Something seems wrong.", yelP: "Don't use the link or phone number in the message. Ask someone you trust first.",
   grnT: "I don't see scam signs.", grnP: "But if it asks for money, a code or a password, check with someone first.",
-  hear: "Hear it again", why: "Why does Dozzle think this?", again: "Check something else", vt: "Get a second opinion on the link",
+  hear: "Hear it again", why: "Here's why:", whyLow: "Good to know:",
+  numT: "I can't tell who owns this number.", numP: "Don't call back a number from a text, email or pop-up. If it says it's your bank or a company, call the number on your card or use their real app.",
+  numNone: "There's no way to know who owns a phone number just by looking at it. Scammers can fake any number.",
+  mineT: "That's {n}'s number.", mineP: "You saved this number as My Person. But if a call says it's them and asks for money, ask for your family code word.",
+  localNote: "Dozzle checked this on your phone. Nothing was sent anywhere.", again: "Check something else", vt: "Get a second opinion on the link",
   wIntro: "Let's check together. Answer a few quick questions.",
   qs: ["Did they ask you to put an app on your phone or computer, or to see your screen?",
        "Did they ask you to pay with gift cards, Bitcoin, a wire, or cash in the mail?",
@@ -355,21 +363,26 @@ en: {
 },
 es: {
   hello: "¡Hola! Soy Dozzle. Te ayudo a detectar estafas. ¿Qué necesitas?",
-  homeCheck: "Revisar un mensaje", homeCheckSub: "Un texto, correo, enlace o foto",
+  homeCheck: "Revisar un mensaje", homeCheckSub: "Un texto, correo, enlace, número de teléfono o foto",
   homeWorry: "Estoy preocupado ahora", homeWorrySub: "Alguien me llama o está en mi computadora",
   callPerson: "Llamar a {n}", textPerson: "Escribir a {n}", yourPerson: "Mi Persona",
   linkScammed: "Creo que me estafaron", linkFlags: "Señales de estafa", linkGame: "Juego de práctica", linkSetup: "Elegir Mi Persona",
-  checkSay: "Muéstrame el mensaje. ¡Una foto también sirve!",
+  checkSay: "Muéstrame el mensaje, el enlace o el número de teléfono. ¡Una foto también sirve!",
   shotBtn: "Usar una captura", shotSub: "Elige una foto del mensaje",
   reading: "Dozzle está leyendo tu foto... (se queda en tu teléfono)", readFail: "No pude leer esa foto. Intenta escribir el mensaje.",
   readDone: "¡Listo! Esto es lo que leí. Toca el botón morado para revisarlo.",
-  or: "o escríbelo aquí", placeholder: "Pega o escribe el mensaje aquí.",
+  or: "o escríbelo aquí", placeholder: "Pega o escribe aquí el mensaje, el enlace o el número de teléfono.",
+  pasteBtn: "Pegar lo que copié", pasteFail: "No pude pegar. Mantén el dedo dentro del cuadro blanco y toca Pegar.",
   micTip: "Consejo: toca el micrófono de tu teclado para hablar en vez de escribir.",
   check: "Revisarlo", empty: "Primero muéstrame un mensaje. Usa una captura o escríbelo.",
   redT: "ALTO. Esto parece una estafa.", redP: "No toques el enlace. No devuelvas la llamada. No pagues. Si dice ser una empresa, usa su app real o el número de tu tarjeta.",
   yelT: "Cuidado. Algo no está bien.", yelP: "No uses el enlace ni el número del mensaje. Primero pregunta a alguien de confianza.",
   grnT: "No veo señales de estafa.", grnP: "Pero si te pide dinero, un código o una contraseña, consulta con alguien primero.",
-  hear: "Escuchar otra vez", why: "¿Por qué lo piensa Dozzle?", again: "Revisar otra cosa", vt: "Segunda opinión sobre el enlace",
+  hear: "Escuchar otra vez", why: "Por esto:", whyLow: "Bueno saber:",
+  numT: "No puedo saber de quién es este número.", numP: "No devuelvas la llamada a un número que llegó en un mensaje, correo o ventana. Si dice ser tu banco o una empresa, llama al número de tu tarjeta o usa su app real.",
+  numNone: "No hay forma de saber de quién es un número solo con verlo. Los estafadores pueden falsificar cualquier número.",
+  mineT: "Ese es el número de {n}.", mineP: "Guardaste este número como Mi Persona. Pero si alguien llama diciendo ser esa persona y pide dinero, pide la palabra clave familiar.",
+  localNote: "Dozzle revisó esto en tu teléfono. No se envió nada a ningún lado.", again: "Revisar otra cosa", vt: "Segunda opinión sobre el enlace",
   wIntro: "Revisemos juntos. Contesta unas preguntas rápidas.",
   qs: ["¿Te pidieron instalar una app en tu teléfono o computadora, o ver tu pantalla?",
        "¿Te pidieron pagar con tarjetas de regalo, Bitcoin, transferencia o efectivo por correo?",
@@ -546,7 +559,16 @@ function analyze(text){
   TEXT_RULES.forEach(function(rule){ if (rule[0].test(text)) add(rule[1], L(rule[2], rule[3])); });
   var links = findLinks(text);
   links.forEach(function(l){ checkLink(l, add); });
-  return { score: score, level: (score >= 5 || hiFlag) ? 'high' : (score >= 2 ? 'med' : 'low'), reasons: reasons, links: links };
+  var phones = typeof findPhones === 'function' ? findPhones(text) : [];
+  var onlyNumber = phones.length === 1 && /^[\s\d+().\-]+$/.test(text);
+  var mine = onlyNumber && isMyPerson(phones[0]);
+  if (!mine) phones.forEach(function(p){ checkPhone(p, add); });
+  if (phones.length && !onlyNumber && /\b(call|dial|contact)\b|llam(a|e|ar)|marca|comunícate|comuniquese|comuníquese/i.test(text))
+    add(1, L('Gives you a phone number to call. Scammers answer those numbers. Use the number on your card or the company\'s real app.', 'Te da un número para llamar. Los estafadores contestan esos números. Usa el número de tu tarjeta o la app real de la empresa.'));
+  var level = (score >= 5 || hiFlag) ? 'high' : (score >= 2 ? 'med' : 'low');
+  var kind = mine ? 'mine' : '';
+  if (onlyNumber && !mine && level === 'low') { level = 'med'; kind = 'number'; reasons.push(t('numNone')); }
+  return { score: score, level: level, kind: kind, reasons: reasons, links: links, phones: phones };
 }
 
 
@@ -569,6 +591,65 @@ TEXT_RULES.push(
   [/recover (your|my) (money|funds|account)|funds can be recovered|recovery (expert|agent|software|specialist)|recuperar (tu|su) dinero/i, 3,
    'Money-recovery offer. Nobody can recover your money for a fee.', 'Ofrece recuperar tu dinero. Nadie lo recupera cobrando.']
 );
+
+/* ---- More message patterns (0.6.1) ---- */
+TEXT_RULES.push(
+  [/\b(arrest(ed)?|warrant|jury duty|lawsuit|legal action|deport(ed|ation)?)\b|police (will|are coming)|orden de arresto|\barrest(o|ar)\b|demanda legal|acción legal|accion legal|deporta(r|ción|cion)|la policía (va|vendrá|vendra)/i, 3,
+   'Threatens arrest or legal trouble. Real agencies send letters. They don\'t threaten you by text or phone.', 'Amenaza con arresto o problemas legales. Las agencias reales mandan cartas. No te amenazan por mensaje o teléfono.'],
+  [/\b(irs|social security administration|medicare|homeland security|fbi)\b|administración del seguro social|administracion del seguro social|seguridad nacional/i, 1,
+   'Says it\'s from the government. The government doesn\'t text or call you to ask for money or info.', 'Dice ser del gobierno. El gobierno no te escribe ni te llama para pedir dinero o datos.'],
+  [/safe account|secure account|protect your (money|savings|funds)|move your (money|savings|funds)|cuenta segura|proteger tu dinero|mover tu dinero|mueve tu dinero/i, 4,
+   'Tells you to move your money to keep it "safe." Your bank will never ask you to do that.', 'Te pide mover tu dinero para "protegerlo". Tu banco nunca te pedirá eso.'],
+  [/(bitcoin|crypto|btc) (atm|machine|kiosk)|cajero (de )?(bitcoin|cripto)/i, 4,
+   'Asks you to use a Bitcoin machine. That is always a scam.', 'Te pide usar un cajero de Bitcoin. Eso siempre es estafa.'],
+  [/(order|purchase|subscription|membership|invoice|renewal|renewed|charged)[\s\S]{0,80}\b(call|cancel|dispute)|(geek ?squad|norton|mcafee|paypal)[\s\S]{0,60}(renew|invoice|charged|order)|(pedido|compra|suscripción|suscripcion|membresía|membresia|factura|renovación|renovacion|cobro)[\s\S]{0,80}(llam|cancel)/i, 1,
+   'Fake order or bill so you call them to "cancel." Check your account in the real app instead.', 'Pedido o factura falsa para que llames a "cancelar". Revisa tu cuenta en la app real.'],
+  [/(jail|bail|accident|hospital|arrested)[\s\S]{0,80}\b(money|send|pay|wire|cash)\b|(cárcel|carcel|fianza|accidente|hospital)[\s\S]{0,80}(dinero|manda|envía|envia|paga)/i, 3,
+   'Says someone you love is in trouble and needs money. Call them yourself on the number you already have, and ask for your family code word.', 'Dice que un ser querido está en problemas y necesita dinero. Llámale tú al número que ya tienes y pide la palabra clave familiar.'],
+  [/dear (customer|user|client|valued|member|account holder|sir|madam)|estimad[oa] (cliente|usuari[oa]|miembro)/i, 1,
+   'Doesn\'t use your name. Real companies usually do.', 'No usa tu nombre. Las empresas reales casi siempre lo usan.'],
+  [/inheritance|beneficiary|next of kin|unclaimed (funds|money)|herencia|beneficiari[oa]|fondos no reclamados/i, 2,
+   'Promises an inheritance or money from a stranger.', 'Promete una herencia o dinero de un desconocido.']
+);
+
+/* ---- Phone numbers (checked on the phone, nothing looked up online) ---- */
+// US-style area codes that ring in other countries (the "one-ring" callback trick), plus pay-per-call codes.
+var FAR_AREA = ['242','246','264','268','284','345','441','473','649','658','664','721','758','767','784','809','829','849','868','869','876'];
+var PAY_AREA = ['900','976'];
+var TOLL_FREE = ['800','833','844','855','866','877','888'];
+// Country codes often seen in "one-ring" and pay-per-call scams.
+var RISKY_CC = ['216','222','224','225','232','243','252','371','375','381','881','882','883'];
+function digitsOf(s){ return String(s || '').replace(/\D/g, ''); }
+function findPhones(text){
+  var re = /(?:\+|\b00)?\(?\d[\d\s().\-]{7,17}\d/g, out = [], m;
+  while ((m = re.exec(text)) !== null) {
+    var raw = m[0], prev = text.charAt(m.index - 1);
+    if (/[\w$\/=.]/.test(prev)) continue;           // part of a link, price or longer word
+    if (/^\d{4}[\s\-.]\d{1,2}[\s\-.]\d{1,2}$/.test(raw.trim())) continue; // a date
+    var plus = /^\s*(\+|00)/.test(raw), d = digitsOf(raw);
+    if (/^00/.test(raw.trim())) d = d.slice(2);
+    if (plus) { if (d.length >= 8 && d.length <= 15) out.push({ raw: raw.trim(), d: d, intl: d.charAt(0) !== '1' }); }
+    else if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) out.push({ raw: raw.trim(), d: d.length === 10 ? '1' + d : d, intl: false });
+  }
+  return out;
+}
+function checkPhone(p, add){
+  var h = p.raw + ': ';
+  if (p.intl) {
+    var cc3 = p.d.slice(0, 3), cc2 = p.d.slice(0, 2);
+    if (RISKY_CC.indexOf(cc3) >= 0) add(3, h + L('this number is in another country that scammers use a lot. If you don\'t know anyone there, don\'t call back. It can cost a lot of money.', 'este número es de otro país que los estafadores usan mucho. Si no conoces a nadie allá, no devuelvas la llamada. Puede costar mucho dinero.'));
+    else add(1, h + L('this number is from another country. If you don\'t know anyone there, don\'t call back.', 'este número es de otro país. Si no conoces a nadie allá, no devuelvas la llamada.'));
+    return;
+  }
+  var area = p.d.slice(1, 4), exch = p.d.slice(4, 7);
+  if (/^[01]/.test(area) || /^[01]/.test(exch)) { add(2, h + L('this is not a real US phone number.', 'este no es un número real de EE. UU.')); return; }
+  if (PAY_AREA.indexOf(area) >= 0) add(3, h + L('this is a pay-per-call number. Calling it can put big charges on your phone bill.', 'este es un número que cobra por llamar. Puede poner cargos grandes en tu factura.'));
+  else if (FAR_AREA.indexOf(area) >= 0) add(3, h + L('this looks like a US number, but area code ' + area + ' rings in another country. If you don\'t know anyone there, don\'t call back. It can cost a lot. This is called the "one-ring" scam.', 'parece de EE. UU., pero el código ' + area + ' es de otro país. Si no conoces a nadie allá, no devuelvas la llamada. Puede costar mucho. Se llama la estafa de "un timbre".'));
+}
+function isMyPerson(p){
+  var mine = digitsOf(person.phone);
+  return mine.length >= 10 && !p.intl && p.d.slice(-10) === mine.slice(-10);
+}
 
 
 /* ================= App ================= */
@@ -648,20 +729,34 @@ function showResult(text){
   $('mouth').setAttribute('href', lv === 'high' ? '#frown' : lv === 'med' ? '#flat' : '#smile');
   var title = lv === 'high' ? t('redT') : lv === 'med' ? t('yelT') : t('grnT');
   var body = lv === 'high' ? t('redP') : lv === 'med' ? t('yelP') : t('grnP');
+  if (r.kind === 'number') { title = t('numT'); body = t('numP'); }
+  if (r.kind === 'mine') { title = t('mineT').replace('{n}', personName()); body = t('mineP'); }
   $('rTitle').textContent = title; $('rText').textContent = body;
   $('rList').innerHTML = r.reasons.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
-  $('rWhy').style.display = r.reasons.length ? '' : 'none'; $('rWhy').open = false;
+  $('rWhy').style.display = r.reasons.length ? '' : 'none';
+  $('rWhyT').textContent = lv === 'low' ? t('whyLow') : t('why');
   $('rVt').innerHTML = r.links.length ? '<a class="btn alt" target="_blank" rel="noopener" href="https://www.virustotal.com/gui/home/url">' + t('vt') + '</a>' : '';
   personButtons();
   go('result');
   if (lv !== 'low') bumpCount();
-  lastSpoken = title + ' ' + body; speak(lastSpoken);
+  lastSpoken = title + ' ' + body + (r.reasons.length ? ' ' + (lv === 'low' ? t('whyLow') : t('why')) + ' ' + r.reasons.slice(0, 2).join(' ') : '');
+  speak(lastSpoken);
 }
 $('checkBtn').onclick = function(){
   var text = $('msg').value.trim();
   if (!text){ $('status').textContent = t('empty'); speak(t('empty')); return; }
   showResult(text);
 };
+if (navigator.clipboard && navigator.clipboard.readText) {
+  $('pasteBtn').style.display = '';
+  $('pasteBtn').onclick = function(){
+    navigator.clipboard.readText().then(function(txt){
+      txt = (txt || '').trim();
+      if (!txt) throw 0;
+      $('msg').value = txt; $('status').textContent = ''; showResult(txt);
+    }).catch(function(){ $('status').textContent = t('pasteFail'); speak(t('pasteFail')); });
+  };
+}
 $('hearBtn').onclick = function(){ var v = voice; voice = true; speak(lastSpoken); voice = v; };
 
 /* ---- Screenshot: read text on the phone (no upload) ---- */

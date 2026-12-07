@@ -1,5 +1,5 @@
 // Dozzle Watch service worker: lets the app open offline. Caches only the app's own files.
-var CACHE = 'dozzle-watch-v3';
+var CACHE = 'dozzle-watch-v4';
 var FILES = ['./', './index.html', './scam-sniffer.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './vendor/tesseract.min.js', './vendor/worker.min.js'];
 
 self.addEventListener('install', function (e) {
