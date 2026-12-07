@@ -18,6 +18,30 @@
 html,body{margin:0}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--soft);font-size:19px;line-height:1.45;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
 body.big{font-size:23px}
+body.bigger{font-size:27px}
+header .row{flex-wrap:wrap}
+.offbar{background:#1d2433;color:#fff;font-weight:700;font-size:.8em;text-align:center;padding:8px 12px;margin:10px -16px 0}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sizes button{border:3px solid var(--line);background:#fff;border-radius:16px;min-height:84px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;padding:6px}
+.sizes button span{display:block;line-height:1.1}
+.sizes button span+span{font-size:17px;margin-top:4px}
+.sizes button.on{border-color:var(--p);background:#f1ebfb}
+.entry{background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border-left:8px solid var(--y)}
+.entry.scam{border-left-color:var(--r)}.entry.ok{border-left-color:var(--g)}
+.entry .what{font-weight:800;font-size:1.05em}
+.entry .site{word-break:break-all}
+.entry .ans{font-weight:800;margin-top:8px}
+.ans.scam{color:#C62839}.ans.ok{color:#1F7A47}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{margin-top:10px}
+.site-row{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.site-row span{flex:1;word-break:break-all;font-weight:700}.site-row .btn{width:auto;margin:0;min-height:52px;padding:8px 16px}
+.warn-note{background:#fff;border:4px solid var(--r);border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700}
+.rep{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.rep h3{margin:0 0 6px;font-size:1.05em}
+.rep p{margin:0}
+.rep .btn{margin-top:10px}
+h2.sec{font-size:1.15em;margin:24px 0 6px}
 header{background:var(--sky);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{font-size:.62em;font-weight:800;letter-spacing:.06em;opacity:.92}
@@ -116,6 +140,7 @@ a{color:#1a5fd0}
       <button class="chip" id="bigBtn" aria-label="Bigger text">A+</button>
     </div>
   </div>
+  <div class="offbar" id="offBar" role="status" hidden></div>
   <div class="trail"><i></i><i></i><i></i><i></i></div>
 </header>
 
@@ -145,8 +170,14 @@ a{color:#1a5fd0}
       <button class="link-btn" data-go="me" data-t="linkSetup"></button>
       <button class="link-btn" data-go="code" data-t="linkCode"></button>
       <button class="link-btn" data-go="quest" data-t="linkQuest"></button>
+      <button class="link-btn" data-go="log" data-t="linkLog"></button>
+      <button class="link-btn" data-go="report" data-t="linkReport"></button>
       <button class="link-btn" data-go="friend" data-t="linkFriend" style="grid-column:1/-1"></button>
     </div>
+    <button class="big-btn b-sky homeInstall" style="display:none;margin-top:14px">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="56" rx="6" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 16 V40 M22 31 L32 41 L42 31" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span data-t="installBtn"></span><small data-t="installSub"></small></span>
+    </button>
     <p class="muted" id="counter" style="text-align:center;margin-top:16px"></p>
   </section>
 
@@ -179,8 +210,10 @@ a{color:#1a5fd0}
     <button class="btn alt" id="hearBtn" data-t="hear"></button>
     <a class="btn green" id="rCall" href="#" style="display:none"></a>
     <a class="btn ghost" id="rText2" href="#" style="display:none"></a>
+    <button class="btn red" data-go="report" id="rReport" data-t="reportBtn" style="display:none"></button>
     <button class="btn ghost" data-go="check" id="againBtn" data-t="again"></button>
     <p class="muted" data-t="localNote" style="text-align:center"></p>
+    <p class="muted" id="rLogged" data-t="logSaved" style="text-align:center;display:none"></p>
   </section>
 
   <!-- WORRIED -->
@@ -193,6 +226,39 @@ a{color:#1a5fd0}
     <div class="tip" data-t="calm"></div>
     <a class="btn green" id="helpCall" href="#" style="display:none"></a>
     <div id="helpSteps"></div>
+    <button class="btn red" data-go="report" data-t="repAll"></button>
+  </section>
+
+  <!-- REPORT IT -->
+  <section class="view" id="v-report">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#flat"/></svg>
+      <div class="say" data-t="repSay"></div>
+    </div>
+    <button class="btn alt" id="repRead" data-t="readMe" style="margin-top:0"></button>
+    <div class="warn-note" data-t="repWarn"></div>
+    <div id="repList"></div>
+    <p class="muted" data-t="repNote"></p>
+  </section>
+
+  <!-- MY DOZZLE LOG -->
+  <section class="view" id="v-log">
+    <div class="hero">
+      <svg class="dz" viewBox="0 0 200 200" aria-hidden="true"><use href="#dozzle"/><use href="#smile"/></svg>
+      <div class="say" data-t="logIntro"></div>
+    </div>
+    <div class="warn-note" data-t="logWarn"></div>
+    <button class="btn alt" id="logRead" data-t="readMe"></button>
+    <p class="status" id="logSum" style="color:var(--ink)"></p>
+    <div id="logList"></div>
+    <h2 class="sec" data-t="learnT"></h2>
+    <p class="muted" data-t="learnP"></p>
+    <h3 data-t="trustT"></h3><div id="logTrust"></div>
+    <h3 data-t="blockT"></h3><div id="logBlock"></div>
+    <h2 class="sec" data-t="keepT"></h2>
+    <button class="btn ghost" id="logSave" data-t="saveCopy"></button>
+    <button class="btn red" id="logClear" data-t="clearLog"></button>
+    <p class="muted" data-t="logPriv"></p>
   </section>
 
   <!-- FLAGS -->
@@ -251,10 +317,23 @@ a{color:#1a5fd0}
     <div class="card">
       <h3 data-t="setTitle"></h3>
       <label class="check-row"><input type="checkbox" id="optVoice"> <span data-t="optVoice"></span></label>
-      <label class="check-row"><input type="checkbox" id="optBig"> <span data-t="optBig"></span></label>
+      <label data-t="sizeT"></label>
+      <div class="sizes" id="sizes">
+        <button data-size="0" style="font-size:19px"><span>Aa</span><span data-t="size0"></span></button>
+        <button data-size="1" style="font-size:23px"><span>Aa</span><span data-t="size1"></span></button>
+        <button data-size="2" style="font-size:27px"><span>Aa</span><span data-t="size2"></span></button>
+      </div>
     </div>
     <div class="card">
-      <h3 data-t="installTitle"></h3><p data-t="installText"></p>
+      <h3 data-t="installTitle"></h3>
+      <button class="btn green homeInstall" data-t="installBtn" style="display:none"></button>
+      <p class="status" id="installedMsg"></p>
+      <p data-t="installText"></p>
+    </div>
+    <div class="card">
+      <h3 data-t="offT"></h3><p data-t="offP"></p>
+      <button class="btn alt" id="offPic" data-t="offPic"></button>
+      <div class="status" id="offPicMsg" aria-live="polite"></div>
     </div>
     <div class="card"><h3 data-t="promiseTitle"></h3><ul id="promise"></ul></div>
     <p class="muted" data-t="footer"></p>
@@ -451,6 +530,99 @@ es: {
   again2: "Empezar de nuevo"
 }};
 
+/* ---- Words for My Dozzle log, Report it, text size and no-internet use (0.7) ---- */
+var T2 = {
+en: {
+  linkLog: "My Dozzle log", linkReport: "Report a scam",
+  readMe: "&#128266; Read it to me",
+  logSaved: "Dozzle saved this in My Dozzle log, on this phone only.",
+  logIntro: "Here is everything Dozzle warned you about. Tell Dozzle if each one was a real scam or a false alarm. That is how it learns. This list stays on your phone.",
+  logWarn: "Only press \"False alarm\" if YOU know it is safe. If someone on the phone tells you to press it, that is a scam. Hang up.",
+  logSum: "Dozzle warned you {n} times. You marked {s} as real scams and {o} as false alarms. {q} still need an answer.",
+  logEmpty: "Nothing here yet. When Dozzle warns you about a website or a phone number, you will see it here.",
+  kSite: "A risky website", kNum: "A risky phone number", siteL: "Website: ", numL: "Phone number: ",
+  scamB: "Real scam", okB: "False alarm", change: "Change my answer",
+  saidScam: "You said: real scam. Dozzle will warn you right away if you check it again.",
+  saidOk: "You said: false alarm. Dozzle will not warn you about it anymore. Dozzle still checks the words in a message.",
+  learnT: "What Dozzle learned", learnP: "You can take anything off these lists at any time.",
+  trustT: "Things I trust (no warnings)", blockT: "Things I marked as scams", none: "None yet.", remove: "Remove",
+  keepT: "Your log", saveCopy: "Save a copy", clearLog: "Clear my log", clear2: "Press again to clear everything", cleared: "Your log is cleared.",
+  logPriv: "Dozzle keeps only the website name or phone number, the time, and your answer. Never the message. Nothing is sent anywhere. You decide if you share a copy, and with whom.",
+  logFile: "my-dozzle-log.txt",
+  whyBlocked: "{x}: you marked this as a real scam in My Dozzle log.",
+  whyTrusted: "{x}: you marked this as a false alarm in My Dozzle log, so Dozzle did not warn about it. Dozzle still checked the words.",
+  reportBtn: "Report it", repAll: "Where to report a scam",
+  repSay: "Telling the right place helps stop scammers. Pick what happened. Each button opens the official website.",
+  repWarn: "Real report websites never ask you to pay. If someone says they can get your money back for a fee, that is another scam.",
+  repNote: "Dozzle does not send anything. You decide what to type on these websites. They are run by the U.S. government or by AARP.",
+  sizeT: "Text size", size0: "Normal", size1: "Big", size2: "Biggest", bigLbl: "Text size: {s}. Tap to change.",
+  installBtn: "Put Dozzle on this phone", installSub: "It works like an app, even with no internet",
+  installed: "Dozzle Watch is on this phone. It works with no internet.",
+  offT: "Use with no internet", offP: "Dozzle works with no internet. Checking messages, My Dozzle log and the guides all work. Buttons that open other websites need internet.",
+  offPic: "Get picture reading ready for no internet", offPicSize: "(downloads about 13 MB one time)",
+  offPicWork: "Getting it ready... please wait. Wi-Fi is best.", offPicOk: "Picture reading is ready. It works with no internet.", offPicFail: "That did not work. Try again when you have Wi-Fi.",
+  offline: "No internet right now. Dozzle still works on your phone."
+},
+es: {
+  linkLog: "Mi registro de Dozzle", linkReport: "Reportar una estafa",
+  readMe: "&#128266; Léemelo",
+  logSaved: "Dozzle guardó esto en Mi registro de Dozzle, solo en este teléfono.",
+  logIntro: "Aquí está todo lo que Dozzle te avisó. Dile a Dozzle si cada uno fue una estafa de verdad o una falsa alarma. Así aprende. Esta lista se queda en tu teléfono.",
+  logWarn: "Solo toca \"Falsa alarma\" si TÚ sabes que es seguro. Si alguien por teléfono te dice que lo toques, es una estafa. Cuelga.",
+  logSum: "Dozzle te avisó {n} veces. Marcaste {s} como estafa y {o} como falsa alarma. Faltan {q} por marcar.",
+  logEmpty: "Todavía no hay nada aquí. Cuando Dozzle te avise de un sitio web o un número de teléfono, lo verás aquí.",
+  kSite: "Un sitio web peligroso", kNum: "Un número de teléfono peligroso", siteL: "Sitio web: ", numL: "Número de teléfono: ",
+  scamB: "Estafa de verdad", okB: "Falsa alarma", change: "Cambiar mi respuesta",
+  saidScam: "Dijiste: estafa de verdad. Dozzle te avisará enseguida si lo vuelves a revisar.",
+  saidOk: "Dijiste: falsa alarma. Dozzle ya no te avisará de esto. Dozzle sigue revisando las palabras del mensaje.",
+  learnT: "Lo que Dozzle aprendió", learnP: "Puedes quitar cualquier cosa de estas listas cuando quieras.",
+  trustT: "Cosas en las que confío (sin avisos)", blockT: "Cosas que marqué como estafa", none: "Ninguna todavía.", remove: "Quitar",
+  keepT: "Tu registro", saveCopy: "Guardar una copia", clearLog: "Borrar mi registro", clear2: "Toca otra vez para borrar todo", cleared: "Tu registro está borrado.",
+  logPriv: "Dozzle guarda solo el nombre del sitio web o el número de teléfono, la hora y tu respuesta. Nunca el mensaje. Nada se envía a ningún lado. Tú decides si compartes una copia y con quién.",
+  logFile: "mi-registro-dozzle.txt",
+  whyBlocked: "{x}: marcaste esto como estafa de verdad en Mi registro de Dozzle.",
+  whyTrusted: "{x}: marcaste esto como falsa alarma en Mi registro de Dozzle, así que Dozzle no avisó de esto. Dozzle sí revisó las palabras.",
+  reportBtn: "Reportarlo", repAll: "Dónde reportar una estafa",
+  repSay: "Avisar al lugar correcto ayuda a detener a los estafadores. Elige lo que pasó. Cada botón abre el sitio web oficial.",
+  repWarn: "Los sitios reales para reportar nunca te cobran. Si alguien dice que puede recuperar tu dinero si le pagas, es otra estafa.",
+  repNote: "Dozzle no envía nada. Tú decides qué escribir en estos sitios. Son del gobierno de EE. UU. o de AARP.",
+  sizeT: "Tamaño de las letras", size0: "Normal", size1: "Grande", size2: "Más grande", bigLbl: "Tamaño de letras: {s}. Toca para cambiar.",
+  installBtn: "Poner a Dozzle en este teléfono", installSub: "Funciona como una app, incluso sin internet",
+  installed: "Dozzle Watch está en este teléfono. Funciona sin internet.",
+  offT: "Usar sin internet", offP: "Dozzle funciona sin internet. Revisar mensajes, Mi registro de Dozzle y las guías funcionan. Los botones que abren otros sitios web necesitan internet.",
+  offPic: "Preparar la lectura de fotos para usar sin internet", offPicSize: "(descarga unos 13 MB una sola vez)",
+  offPicWork: "Preparando... espera por favor. Es mejor con Wi-Fi.", offPicOk: "La lectura de fotos está lista. Funciona sin internet.", offPicFail: "No funcionó. Intenta otra vez cuando tengas Wi-Fi.",
+  offline: "No hay internet ahora. Dozzle sigue funcionando en tu teléfono."
+}};
+for (var k2 in T2.en) { T.en[k2] = T2.en[k2]; T.es[k2] = T2.es[k2]; }
+
+// Official places to report. Each button only opens the website or the phone app. Nothing is sent by Dozzle.
+var REPORT = {
+en: [
+  ["I lost money, or gave my bank or card info", "Call your bank or card company first. Use the number on the back of your card, not a number from the message. Gift card? Call the number on the back of the gift card and ask them to freeze it.", [["Report it to the FTC", "https://reportfraud.ftc.gov/"]]],
+  ["Any scam", "Tell the FTC (Federal Trade Commission). It is free and takes about 5 minutes.", [["ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"], ["Call the FTC: 1-877-382-4357", "tel:18773824357"]]],
+  ["A scam on the internet", "The FBI collects reports about scams that happen online, like fake websites, fake stores and online romance.", [["IC3.gov (FBI)", "https://www.ic3.gov/"]]],
+  ["A scam text message", "Forward the text to 7726. Those numbers spell SPAM. Press and hold the message, tap Forward or More, and send it to 7726. Then delete it and block the number.", []],
+  ["A scam email", "Forward the email to reportphishing@apwg.org. Then delete it. Never tap the links in it.", []],
+  ["Someone stole my identity", "If someone used your name, Social Security number or bank info, this website gives you a step-by-step plan.", [["IdentityTheft.gov", "https://www.identitytheft.gov/"]]],
+  ["Someone said they were Social Security or the government", "Social Security will not call, text or email to threaten you or ask for money.", [["Report to Social Security (OIG)", "https://oig.ssa.gov/report/"]]],
+  ["Scam or unwanted phone calls", "Report the number that called you, even if you didn't lose money.", [["DoNotCall.gov", "https://www.donotcall.gov/report.html"]]],
+  ["A scam letter in the mail", "The Postal Inspection Service handles scams sent by mail, like fake prizes.", [["USPIS.gov", "https://www.uspis.gov/report"]]],
+  ["I want to talk to a real person", "AARP Fraud Watch Helpline. Free for everyone, any age. Monday to Friday, 8 a.m. to 8 p.m. Eastern.", [["Call 877-908-3360", "tel:18779083360"]]]
+],
+es: [
+  ["Perdí dinero, o di datos de mi banco o tarjeta", "Primero llama a tu banco o a la compañía de tu tarjeta. Usa el número de atrás de tu tarjeta, no uno del mensaje. ¿Tarjeta de regalo? Llama al número de atrás de la tarjeta de regalo y pide que la congelen.", [["Reportarlo a la FTC", "https://reportefraude.ftc.gov/"]]],
+  ["Cualquier estafa", "Avisa a la FTC (Comisión Federal de Comercio). Es gratis y toma unos 5 minutos.", [["ReporteFraude.ftc.gov", "https://reportefraude.ftc.gov/"], ["Llamar a la FTC: 1-877-382-4357", "tel:18773824357"]]],
+  ["Una estafa por internet", "El FBI recibe reportes de estafas en línea, como sitios falsos, tiendas falsas y estafas románticas. (Sitio en inglés.)", [["IC3.gov (FBI)", "https://www.ic3.gov/"]]],
+  ["Un mensaje de texto de estafa", "Reenvía el mensaje al 7726. Mantén el dedo sobre el mensaje, toca Reenviar o Más, y envíalo al 7726. Luego bórralo y bloquea el número.", []],
+  ["Un correo de estafa", "Reenvía el correo a reportphishing@apwg.org. Luego bórralo. Nunca toques sus enlaces.", []],
+  ["Me robaron la identidad", "Si alguien usó tu nombre, tu número de Seguro Social o tus datos del banco, este sitio te da un plan paso a paso.", [["RobodeIdentidad.gov", "https://www.robodeidentidad.gov/"]]],
+  ["Alguien dijo ser del Seguro Social o del gobierno", "El Seguro Social no te llama, escribe ni manda correos para amenazarte o pedirte dinero. (Sitio en inglés.)", [["Reportar al Seguro Social (OIG)", "https://oig.ssa.gov/report/"]]],
+  ["Llamadas de estafa o no deseadas", "Reporta el número que te llamó, aunque no hayas perdido dinero. (Sitio en inglés.)", [["DoNotCall.gov", "https://www.donotcall.gov/report.html"]]],
+  ["Una carta de estafa por correo postal", "El Servicio de Inspección Postal se encarga de estafas por correo, como premios falsos. (Sitio en inglés.)", [["USPIS.gov", "https://www.uspis.gov/report"]]],
+  ["Quiero hablar con una persona", "Línea de ayuda de AARP Fraud Watch. Gratis para todos, de cualquier edad. Lunes a viernes, 8 a.m. a 8 p.m. hora del Este.", [["Llamar al 877-908-3360", "tel:18779083360"]]]
+]};
+
 var HELP = {
 en: [
  ["1. Stop talking to them", "Hang up. Don't reply. Block the number. If someone else calls offering to \"get your money back,\" that's the same scammers."],
@@ -558,16 +730,27 @@ function analyze(text){
   function add(w, r){ score += w; reasons.push(r); if (w >= 4) hiFlag = true; }
   TEXT_RULES.forEach(function(rule){ if (rule[0].test(text)) add(rule[1], L(rule[2], rule[3])); });
   var links = findLinks(text);
-  links.forEach(function(l){ checkLink(l, add); });
+  // My Dozzle log marks: "real scam" warns right away; "false alarm" skips the checks on that site or number only.
+  var trustedNum = false;
+  links.forEach(function(l){
+    var h = hostOf(l);
+    if (h && isMarked('block', 's', h)) { add(5, t('whyBlocked').replace('{x}', h)); return; }
+    if (h && isMarked('allow', 's', h)) { reasons.push(t('whyTrusted').replace('{x}', h)); return; }
+    checkLink(l, add);
+  });
   var phones = typeof findPhones === 'function' ? findPhones(text) : [];
   var onlyNumber = phones.length === 1 && /^[\s\d+().\-]+$/.test(text);
   var mine = onlyNumber && isMyPerson(phones[0]);
-  if (!mine) phones.forEach(function(p){ checkPhone(p, add); });
+  if (!mine) phones.forEach(function(p){
+    if (isMarked('block', 'n', p.d)) { add(5, t('whyBlocked').replace('{x}', p.raw)); return; }
+    if (isMarked('allow', 'n', p.d)) { reasons.push(t('whyTrusted').replace('{x}', p.raw)); trustedNum = true; return; }
+    checkPhone(p, add);
+  });
   if (phones.length && !onlyNumber && /\b(call|dial|contact)\b|llam(a|e|ar)|marca|comunícate|comuniquese|comuníquese/i.test(text))
     add(1, L('Gives you a phone number to call. Scammers answer those numbers. Use the number on your card or the company\'s real app.', 'Te da un número para llamar. Los estafadores contestan esos números. Usa el número de tu tarjeta o la app real de la empresa.'));
   var level = (score >= 5 || hiFlag) ? 'high' : (score >= 2 ? 'med' : 'low');
   var kind = mine ? 'mine' : '';
-  if (onlyNumber && !mine && level === 'low') { level = 'med'; kind = 'number'; reasons.push(t('numNone')); }
+  if (onlyNumber && !mine && !trustedNum && level === 'low') { level = 'med'; kind = 'number'; reasons.push(t('numNone')); }
   return { score: score, level: level, kind: kind, reasons: reasons, links: links, phones: phones };
 }
 
@@ -651,6 +834,121 @@ function isMyPerson(p){
   return mine.length >= 10 && !p.intl && p.d.slice(-10) === mine.slice(-10);
 }
 
+/* ---- My Dozzle log (stays on this phone) ----
+   Each entry keeps only: the website name or phone number, the time, and your answer.
+   Never the message itself. "False alarm" can only be pressed on the log page, never on a warning,
+   because a scammer on the phone could tell someone to press it. */
+var logData = null;
+function LOG(){
+  if (!logData) {
+    try { logData = JSON.parse(load('dwLog') || 'null'); } catch(e){ logData = null; }
+    if (!logData || !logData.log) logData = { log: [], allow: [], block: [] };
+  }
+  return logData;
+}
+function saveLog(){ store('dwLog', JSON.stringify(LOG())); }
+function hostOf(u){
+  try { return new URL(/^https?:\/\//i.test(u) ? u : 'http://' + u).hostname.toLowerCase().replace(/^www\./, ''); } catch(e){ return ''; }
+}
+function isMarked(list, type, v){
+  return LOG()[list].some(function(x){
+    if (x.charAt(0) !== type) return false;
+    x = x.slice(2);
+    return type === 's' ? (v === x || v.slice(-(x.length + 1)) === '.' + x) : v === x;
+  });
+}
+function showNum(d){ return d.length === 11 && d.charAt(0) === '1' ? '(' + d.slice(1, 4) + ') ' + d.slice(4, 7) + '-' + d.slice(7) : '+' + d; }
+function logWarning(r){
+  var items = [], seen = {};
+  r.links.forEach(function(l){ var h = hostOf(l); if (h && !isMarked('allow', 's', h)) items.push('s:' + h); });
+  r.phones.forEach(function(p){ if (!isMarked('allow', 'n', p.d)) items.push('n:' + p.d); });
+  var D = LOG(), now = Date.now(), added = 0;
+  items.slice(0, 5).reverse().forEach(function(it){   // newest first, in the order they appear in the message
+    if (seen[it]) return; seen[it] = 1;
+    // the same thing checked again within 10 minutes is not a new warning
+    if (D.log.some(function(e){ return e.item === it && now - e.t < 600000; })) { added++; return; }
+    D.log.unshift({ id: now + '-' + Math.random().toString(36).slice(2, 7), t: now, item: it, verdict: '' });
+    added++;
+  });
+  if (D.log.length > 300) D.log.length = 300;
+  saveLog();
+  return added > 0;
+}
+function itemLabel(it){ return it.charAt(0) === 'n' ? showNum(it.slice(2)) : it.slice(2); }
+function itemWhat(it){ return it.charAt(0) === 'n' ? t('kNum') : t('kSite'); }
+function itemPre(it){ return it.charAt(0) === 'n' ? t('numL') : t('siteL'); }
+function when(ms){ try { return new Date(ms).toLocaleString(lang === 'es' ? 'es' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }); } catch(e){ return new Date(ms).toLocaleString(); } }
+function without(list, x){ return list.filter(function(y){ return y !== x; }); }
+function markLog(id, verdict){
+  var D = LOG();
+  D.log.forEach(function(e){
+    if (e.id !== id) return;
+    e.verdict = verdict;
+    D.allow = without(D.allow, e.item); D.block = without(D.block, e.item);
+    if (verdict === 'ok') D.allow.push(e.item);
+    if (verdict === 'scam') D.block.push(e.item);
+  });
+  saveLog(); drawLog();
+}
+function drawLog(){
+  var D = LOG(), s = 0, o = 0, q = 0;
+  D.log.forEach(function(e){ if (e.verdict === 'scam') s++; else if (e.verdict === 'ok') o++; else q++; });
+  $('logSum').textContent = D.log.length ? t('logSum').replace('{n}', D.log.length).replace('{s}', s).replace('{o}', o).replace('{q}', q) : '';
+  $('logList').innerHTML = D.log.length ? D.log.map(function(e){
+    var head = '<div class="entry ' + esc(e.verdict) + '"><div class="muted">' + esc(when(e.t)) + '</div><div class="what">' + esc(itemWhat(e.item)) + '</div>' +
+      '<div class="site">' + esc(itemPre(e.item)) + '<b>' + esc(itemLabel(e.item)) + '</b></div>';
+    if (e.verdict) return head + '<div class="ans ' + esc(e.verdict) + '">' + esc(e.verdict === 'scam' ? t('saidScam') : t('saidOk')) + '</div>' +
+      '<button class="btn ghost" data-mark="" data-id="' + esc(e.id) + '">' + esc(t('change')) + '</button></div>';
+    return head + '<div class="two"><button class="btn red" data-mark="scam" data-id="' + esc(e.id) + '">' + esc(t('scamB')) + '</button>' +
+      '<button class="btn ghost" data-mark="ok" data-id="' + esc(e.id) + '">' + esc(t('okB')) + '</button></div></div>';
+  }).join('') : '<p class="card">' + esc(t('logEmpty')) + '</p>';
+  [['logTrust', 'allow'], ['logBlock', 'block']].forEach(function(p){
+    var list = D[p[1]];
+    $(p[0]).innerHTML = list.length ? list.map(function(it){
+      return '<div class="site-row"><span>' + esc(itemLabel(it)) + '</span><button class="btn ghost" data-unlist="' + p[1] + '" data-item="' + esc(it) + '">' + esc(t('remove')) + '</button></div>';
+    }).join('') : '<p class="muted">' + esc(t('none')) + '</p>';
+  });
+}
+document.addEventListener('click', function(e){
+  var m = e.target.closest('[data-mark]');
+  if (m) { markLog(m.getAttribute('data-id'), m.getAttribute('data-mark')); return; }
+  var u = e.target.closest('[data-unlist]');
+  if (u) { var D = LOG(), k = u.getAttribute('data-unlist'), it = u.getAttribute('data-item'); D[k] = without(D[k], it); saveLog(); drawLog(); }
+});
+$('logRead').onclick = function(){
+  var D = LOG(), text = [t('logIntro'), t('logWarn'), $('logSum').textContent || t('logEmpty')];
+  D.log.slice(0, 5).forEach(function(e){ text.push(itemWhat(e.item) + '. ' + itemPre(e.item) + itemLabel(e.item) + '.'); });
+  sayNow(text.join(' '));
+};
+$('logSave').onclick = function(){
+  var D = LOG(), lines = [t('linkLog'), ''];
+  D.log.forEach(function(e){ lines.push(when(e.t) + ' | ' + itemWhat(e.item) + ' | ' + itemLabel(e.item) + ' | ' + (e.verdict === 'scam' ? t('scamB') : e.verdict === 'ok' ? t('okB') : '-')); });
+  lines.push('', t('trustT') + ': ' + (D.allow.map(itemLabel).join(', ') || t('none')), t('blockT') + ': ' + (D.block.map(itemLabel).join(', ') || t('none')));
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/plain' }));
+  a.download = t('logFile'); document.body.appendChild(a); a.click(); a.remove();
+};
+var clearArmed = false;
+$('logClear').onclick = function(){
+  var b = this;
+  if (!clearArmed) { clearArmed = true; b.textContent = t('clear2'); setTimeout(function(){ clearArmed = false; b.textContent = t('clearLog'); }, 5000); return; }
+  clearArmed = false; b.textContent = t('cleared'); setTimeout(function(){ b.textContent = t('clearLog'); }, 4000);
+  LOG().log = []; saveLog(); drawLog();   // the trust and scam lists stay, so Dozzle keeps what it learned
+};
+
+/* ---- Report it: only opens official websites or the phone app ---- */
+function drawReport(){
+  $('repList').innerHTML = REPORT[lang].map(function(r){
+    return '<div class="rep"><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' + r[2].map(function(b){
+      var web = /^https:/.test(b[1]);
+      return '<a class="btn ' + (web ? 'alt' : 'green') + '" href="' + esc(b[1]) + '"' + (web ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(b[0]) + '</a>';
+    }).join('') + '</div>';
+  }).join('');
+}
+$('repRead').onclick = function(){
+  sayNow([t('repSay'), t('repWarn')].concat(REPORT[lang].map(function(r){ return r[0] + '. ' + r[1]; })).join(' '));
+};
+
 
 /* ================= App ================= */
 var lang = 'en', voice = true, person = { name: '', phone: '' };
@@ -659,7 +957,10 @@ function load(k){ try { return localStorage.getItem(k); } catch(e){ return null;
 lang = load('dwLang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
 voice = load('dwVoice') !== '0';
 try { person = JSON.parse(load('dwPerson') || '{"name":"","phone":""}'); } catch(e){}
-if (load('dwBig') === '1') document.body.classList.add('big');
+// Text size: 0 normal, 1 big, 2 biggest (older versions saved '1' for big, which still works)
+var textSize = Math.max(0, Math.min(2, parseInt(load('dwBig') || '0', 10) || 0));
+function applySize(){ document.body.classList.toggle('big', textSize === 1); document.body.classList.toggle('bigger', textSize === 2); }
+applySize();
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -677,7 +978,9 @@ function speak(text){
 function go(view){
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
   $('v-' + view).classList.add('on');
-  var navMap = { home:'home', check:'check', result:'check', worried:'home', help:'help', flags:'home', me:'me', code:'home', quest:'home', friend:'home' };
+  var navMap = { home:'home', check:'check', result:'check', worried:'home', help:'help', flags:'home', me:'me', code:'home', quest:'home', friend:'home', log:'home', report:'help' };
+  if (view === 'log') drawLog();
+  if (view === 'report') drawReport();
   document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go') === navMap[view]); });
   if (view === 'worried') startWorried();
   if (view === 'friend') startFriend();
@@ -710,8 +1013,14 @@ function render(){
   $('langBtn').textContent = t('lang');
   $('voiceBtn').textContent = voice ? t('voiceOn') : t('voiceOff');
   $('voiceBtn').classList.toggle('on', voice); $('voiceBtn').setAttribute('aria-pressed', voice);
-  $('bigBtn').classList.toggle('on', document.body.classList.contains('big'));
-  $('optVoice').checked = voice; $('optBig').checked = document.body.classList.contains('big');
+  $('bigBtn').classList.toggle('on', textSize > 0);
+  $('bigBtn').setAttribute('aria-label', t('bigLbl').replace('{s}', t('size' + textSize)));
+  document.querySelectorAll('[data-size]').forEach(function(b){ var on = +b.getAttribute('data-size') === textSize; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('optVoice').checked = voice;
+  $('offPic').innerHTML = t('offPic') + ' <small style="display:block;font-weight:600">' + t('offPicSize') + '</small>';
+  drawOnline(); drawInstall();
+  if ($('v-log').classList.contains('on')) drawLog();
+  if ($('v-report').classList.contains('on')) drawReport();
   $('pName').value = person.name; $('pPhone').value = person.phone;
   $('helpSteps').innerHTML = HELP[lang].map(function(s){ return '<details><summary>' + s[0] + '</summary><p>' + s[1] + '</p></details>'; }).join('');
   $('flags').innerHTML = FLAGS[lang].map(function(f){ return '<div class="flag"><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</div>'; }).join('');
@@ -737,6 +1046,9 @@ function showResult(text){
   $('rWhyT').textContent = lv === 'low' ? t('whyLow') : t('why');
   $('rVt').innerHTML = r.links.length ? '<a class="btn alt" target="_blank" rel="noopener" href="https://www.virustotal.com/gui/home/url">' + t('vt') + '</a>' : '';
   personButtons();
+  var warned = lv !== 'low' && r.kind !== 'mine';
+  $('rReport').style.display = warned ? '' : 'none';
+  $('rLogged').style.display = warned && logWarning(r) ? '' : 'none';
   go('result');
   if (lv !== 'low') bumpCount();
   lastSpoken = title + ' ' + body + (r.reasons.length ? ' ' + (lv === 'low' ? t('whyLow') : t('why')) + ' ' + r.reasons.slice(0, 2).join(' ') : '');
@@ -804,6 +1116,7 @@ function wRed(){
     (has ? '<a class="btn green" href="' + esc(telHref()) + '">' + esc(T[lang].callPerson.replace('{n}', personName())) + ' (' + esc(person.phone) + ')</a>' : '') +
     '<div class="tip">' + esc(t('wSay')) + '</div>' +
     '<button class="btn red" data-go="help">' + esc(t('wPaid')) + '</button>' +
+    '<button class="btn alt" data-go="report">' + esc(t('repAll')) + '</button>' +
     '<button class="btn ghost" data-go="home">' + esc(t('wHome')) + '</button>';
   speak(t('wRedT') + ' ' + t('wRedP') + ' ' + T[lang].wSteps.join(' '));
 }
@@ -900,9 +1213,52 @@ $('saveBtn').onclick = function(){
   store('dwPerson', JSON.stringify(person)); render(); $('saved').textContent = t('savedOk');
 };
 $('optVoice').onchange = function(){ voice = this.checked; store('dwVoice', voice ? '1' : '0'); render(); };
-$('optBig').onchange = function(){ document.body.classList.toggle('big', this.checked); store('dwBig', this.checked ? '1' : '0'); render(); };
+function setSize(n){ textSize = n; store('dwBig', String(n)); applySize(); render(); speak(t('sizeT') + ': ' + t('size' + n)); }
+document.querySelectorAll('[data-size]').forEach(function(b){ b.onclick = function(){ setSize(+b.getAttribute('data-size')); }; });
 $('voiceBtn').onclick = function(){ voice = !voice; store('dwVoice', voice ? '1' : '0'); if (!voice) { try { speechSynthesis.cancel(); } catch(e){} } render(); };
-$('bigBtn').onclick = function(){ document.body.classList.toggle('big'); store('dwBig', document.body.classList.contains('big') ? '1' : '0'); render(); };
+$('bigBtn').onclick = function(){ setSize((textSize + 1) % 3); };
+
+/* ---- Read-aloud buttons work even when the voice is switched off ---- */
+function sayNow(text){ var v = voice; voice = true; speak(text); voice = v; }
+
+/* ---- Install on the home screen ---- */
+var installEvt = null;
+function isInstalled(){ try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e){ return false; } }
+function drawInstall(){
+  var show = !!installEvt && !isInstalled();
+  document.querySelectorAll('.homeInstall').forEach(function(b){ b.style.display = show ? '' : 'none'; });
+  $('installedMsg').textContent = isInstalled() ? t('installed') : '';
+}
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; drawInstall(); });
+window.addEventListener('appinstalled', function(){ installEvt = null; drawInstall(); });
+document.querySelectorAll('.homeInstall').forEach(function(b){
+  b.onclick = function(){
+    if (!installEvt) return;
+    var ev = installEvt; ev.prompt();
+    ev.userChoice.then(function(){ installEvt = null; drawInstall(); }, function(){});
+  };
+});
+
+/* ---- No internet ---- */
+function drawOnline(){ var off = navigator.onLine === false; $('offBar').hidden = !off; $('offBar').textContent = off ? t('offline') : ''; }
+window.addEventListener('online', drawOnline);
+window.addEventListener('offline', drawOnline);
+// Picture reading needs about 13 MB of files. Save them on this phone ahead of time, only when asked.
+var OCR_FILES = ['vendor/tesseract.min.js', 'vendor/worker.min.js', 'vendor/core/tesseract-core-lstm.wasm.js', 'vendor/core/tesseract-core-simd-lstm.wasm.js', 'vendor/lang/eng.traineddata.gz', 'vendor/lang/spa.traineddata.gz'];
+function ocrReady(){
+  if (!('caches' in window)) return Promise.resolve(false);
+  return Promise.all(OCR_FILES.map(function(f){ return caches.match(new URL(f, location.href).href, { ignoreSearch: true }); }))
+    .then(function(hits){ return hits.every(Boolean); }, function(){ return false; });
+}
+ocrReady().then(function(ok){ if (ok) $('offPicMsg').textContent = t('offPicOk'); });
+$('offPic').onclick = function(){
+  var msg = $('offPicMsg');
+  if (!('caches' in window)) { msg.textContent = t('offPicFail'); return; }
+  msg.textContent = t('offPicWork'); speak(t('offPicWork'));
+  caches.open('dozzle-watch-ocr').then(function(c){ return c.addAll(OCR_FILES.map(function(f){ return new URL(f, location.href).href; })); })
+    .then(function(){ msg.textContent = t('offPicOk'); speak(t('offPicOk')); },
+          function(){ msg.textContent = t('offPicFail'); speak(t('offPicFail')); });
+};
 $('langBtn').onclick = function(){ lang = lang === 'en' ? 'es' : 'en'; store('dwLang', lang); render(); if ($('v-worried').classList.contains('on')) startWorried(); if ($('v-friend').classList.contains('on')) startFriend(); };
 
 /* ---- Android share-to-app ---- */
@@ -911,6 +1267,8 @@ $('langBtn').onclick = function(){ lang = lang === 'en' ? 'es' : 'en'; store('dw
     var q = new URLSearchParams(location.search);
     var shared = [q.get('title'), q.get('text'), q.get('url')].filter(Boolean).join('\n');
     if (shared){ $('msg').value = shared; history.replaceState(null, '', location.pathname); setTimeout(function(){ showResult(shared); }, 50); }
+    // Home-screen shortcuts: ?go=check, ?go=report or ?go=log
+    else if (['check', 'report', 'log'].indexOf(q.get('go')) >= 0) { var g = q.get('go'); history.replaceState(null, '', location.pathname); setTimeout(function(){ go(g); }, 0); }
   } catch(e){}
 })();
 

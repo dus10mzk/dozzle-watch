@@ -1,16 +1,25 @@
 {
+  "id": "./",
   "name": "Dozzle Watch",
   "short_name": "Dozzle Watch",
-  "description": "Free scam checker and safety helper from 2MRW VRSE. Nothing you paste leaves your phone.",
+  "description": "Free scam checker and safety helper from 2MRW VRSE. Nothing you paste leaves your phone. Works with no internet.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#4995D9",
   "theme_color": "#4995D9",
+  "categories": ["utilities", "security"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Check a message / Revisar un mensaje", "short_name": "Check", "url": "./index.html?go=check", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Report a scam / Reportar una estafa", "short_name": "Report", "url": "./index.html?go=report", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "My Dozzle log / Mi registro de Dozzle", "short_name": "Log", "url": "./index.html?go=log", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ],
   "share_target": {
     "action": "./index.html",
