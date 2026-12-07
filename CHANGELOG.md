@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 (prototype)
+- Phone app **"Is this a scam?" checker** upgrades (English and Spanish, all on the phone):
+  - Check a **phone number** by itself or inside a message: "one-ring" area codes that ring in another country, pay-per-call 900 numbers, fake numbers, risky country codes, and "call this number" tricks. A number alone gets a plain "I can't tell who owns this number" answer, and My Person's own number is recognized.
+  - The reasons now show right under the red, yellow or green answer, and Dozzle reads the top two out loud.
+  - New patterns: arrest and lawsuit threats, government look-alikes, "move your money to a safe account", Bitcoin machines, fake orders and renewals, family-in-trouble money asks, "Dear customer", and inheritance bait.
+  - Big "Paste what I copied" button.
+
 ## 0.6.0 (prototype)
 - **Dozzle Guard** (Windows tray): alarm when AnyDesk, TeamViewer, UltraViewer, Quick Assist and other remote-control apps start; Ctrl+Alt+D "Get me out" closes browsers stuck on fake virus pages; monthly checkup reminder; monthly report for My Person (numbers only)
 - **Browser add-on** (Chrome/Edge): fake virus/support page warning, look-alike site warning, remote-control downloads paused with cancel-and-delete, "Get me out" button and Alt+Shift+X
